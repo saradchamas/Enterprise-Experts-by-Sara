@@ -18,7 +18,7 @@
 **Checks (with evidence method):**
 - Committed secrets: search the tracked files for keys, tokens, private-key blocks, passwords inside connection strings and real `.env` files (Observed; confirm each hit by reading the file); also check git history if allowed (`git log -p -S 'sk_live' --all | head`). Mask values.
 - Dependency vulnerabilities: `npm audit --omit=dev`, `pip-audit`, `osv-scanner`, `govulncheck` (Verified). Report only reachable/production deps as High+.
-- Static analysis: `semgrep --config auto` if installable (Verified), then triage — don't dump raw output.
+- Static analysis: a static analyser that is already set up for the project or on this machine, with the rules it already has (Verified), then triage — don't dump raw output. If none is there, say so.
 - Injection: SQL built by string concatenation, `eval`, shell exec with user input, unsafe deserialization, SSRF (user-controlled URLs fetched server-side), path traversal in file access.
 - AuthN: password hashing (bcrypt/argon2, not md5/sha1), JWT secret strength and algorithm pinning, token expiry, refresh rotation, brute-force protection, MFA for admin.
 - AuthZ: object-level checks (IDOR), admin-route protection, multi-tenant isolation (tenant ID from token, not from request body).

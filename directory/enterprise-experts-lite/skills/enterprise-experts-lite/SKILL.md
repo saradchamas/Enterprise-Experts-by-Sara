@@ -17,7 +17,7 @@ That changes what the result is worth, and the user must know it:
 
 - Say once, when the review starts, that this is the Lite edition and that scores and the decision are applied by you from written rules, not checked by an independent program.
 - Put the same sentence at the top of the scorecard and of the final report. Never describe the decision as "computed by the engine", "validated" or "fail-closed".
-- Do not look for, download, install or run the full edition's engine during a review. If the user asks about it, tell them the full edition is in the project's GitHub repository (see the plugin's README) and that installing it is their decision.
+- This edition is complete as it is. Work only with these instructions and the tools already present in the session; never add programs to it during a review.
 
 Because nothing checks you, the discipline matters more, not less: write every record at the moment you run or read something, never afterwards from memory, and re-read the rules in `references/evidence-and-scoring.md` before you score.
 
@@ -164,7 +164,7 @@ Accepting a risk is the user's decision, recorded with who approved it, why, whe
 3. Re-read it as a skeptical CTO: every score and every "pass" should point to an evidence ID. Remove anything that doesn't.
 4. If an earlier review exists, compare: what was resolved, what is new, what got worse. Check that anything no longer reported was really fixed, not merely missed this time.
 5. Mark the review closed in `review-state.md`.
-6. Tell the user in a few lines: the decision, the top 3 issues, where the files are, and that the full edition can check the same review mechanically.
+6. Tell the user in a few lines: the decision, the top 3 issues, where the files are, and that no program checked the result.
 
 ## Quality bar for every expert
 

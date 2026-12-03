@@ -2,7 +2,6 @@
 unverified publisher, and never a reference to a program it does not ship."""
 import json
 import re
-import struct
 import subprocess
 import sys
 import unittest
@@ -50,15 +49,21 @@ class LiteEdition(unittest.TestCase):
         manifest = json.loads((LITE / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         self.assertLessEqual(set(manifest), MANIFEST_FIELDS)
         self.assertEqual(manifest["name"], "enterprise-experts-lite")
-        self.assertEqual(sorted(p.name for p in (LITE / ".claude-plugin").iterdir()), ["icon.png", "plugin.json"])
+        self.assertEqual(sorted(p.name for p in (LITE / ".claude-plugin").iterdir()), ["plugin.json"])
 
-    def test_icon_is_a_square_png_of_the_required_size(self):
-        data = (LITE / ".claude-plugin" / "icon.png").read_bytes()
-        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
-        width, height = struct.unpack(">II", data[16:24])
-        self.assertEqual(width, height)
-        self.assertTrue(512 <= width <= 2048)
-        self.assertLess(len(data), 2 * 1024 * 1024)
+    def test_no_images_or_fonts_and_no_download_or_install_text(self):
+        # The directory's automated review refused the plugin for an image it did not need and for
+        # text that reads like fetching and running code. The listing icon is kept outside the plugin.
+        media = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg", ".ttf", ".otf", ".woff", ".woff2"}
+        risky = re.compile(r"\bnpx\b|\buvx\b|\bbunx\b|pip3? install|npm (?:i|install)\b|curl |wget |git clone|"
+                           r"/plugin install|https?://|[Dd]ownload")
+        for path in files():
+            rel = path.relative_to(LITE).as_posix()
+            self.assertNotIn(path.suffix.lower(), media, rel)
+            if path.suffix == ".md":
+                hit = risky.search(path.read_text(encoding="utf-8"))
+                self.assertIsNone(hit, f"{rel}: {hit.group(0) if hit else ''}")
+        self.assertTrue((ROOT / "docs" / "images" / "lite-plugin-icon.png").is_file())
 
     def test_skill_has_its_frontmatter_and_every_reference_it_names(self):
         skill = LITE / "skills" / "enterprise-experts-lite"

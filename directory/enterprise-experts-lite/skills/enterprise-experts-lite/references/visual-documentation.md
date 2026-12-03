@@ -30,10 +30,10 @@ Only when the capability matrix says `visual documentation: yes` and the interfa
 
 1. Start the app locally or use the staging URL the user allowed. Use a test account with no real personal data.
 2. Capture with a browser tool, and record the command, its exit code and the image path in the evidence log (a capture that failed is not evidence of how the page looks):
-   `npx --no-install playwright screenshot --viewport-size=1440,900 <url> <review>/screenshots/raw/home-desktop.png`
-   - Use `--no-install` so nothing is downloaded. If the browser is missing, the check is Not assessed.
+   `playwright screenshot --viewport-size=1440,900 <url> <review>/screenshots/raw/home-desktop.png`
+   - Use only a browser tool that is already set up for the project or on this machine. If there is none, the check is Not assessed; for setting one up, point the user to that tool's own instructions.
    - Desktop: `--viewport-size=1440,900`. Tablet: `--viewport-size=768,1024`.
-   - Phone: emulate a real device, `-b chromium --device="Pixel 7"`. A narrow viewport alone does not behave like a phone browser and will hide problems such as a missing viewport meta tag. iPhone profiles need WebKit to be installed.
+   - Phone: emulate a real device, `-b chromium --device="Pixel 7"`. A narrow viewport alone does not behave like a phone browser and will hide problems such as a missing viewport meta tag. iPhone profiles need WebKit to be present already.
    - Take both a viewport capture (what the user sees first) and, where the page is long, a `--full-page` one. If the full-page image is wider than the viewport, the page overflows: that is a finding.
    - Dark mode: `--color-scheme=dark`. Arabic and other right-to-left pages: capture them as their own pages.
    - A screenshot shows how a page looks in one state. It cannot show that a journey works. To verify a journey (type, click, check the result), write a small Playwright script in `<review>/probes/`, run it and record the command, its exit code and its output in the evidence log, and have it save state captures as it goes. Measurements such as contrast ratios and touch-target sizes can be computed in the same script from the page's computed styles when no accessibility scanner is installed.
