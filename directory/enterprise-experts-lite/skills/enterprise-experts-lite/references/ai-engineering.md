@@ -55,4 +55,4 @@ When a project needs a dataset or an open model:
 - Check the licence against how the product is sold, the provenance of the data, and whether it contains personal data.
 - A file being on a hub is not a safety guarantee: prefer safe weight formats, pin the exact revision, record its hash, and never load untrusted pickled files.
 - Profile a dataset before recommending it (size, coverage, duplicates, missing values, balance).
-- Download or integrate only with the user's approval; record version and hash.
+- Bring one into the project only with the user's approval; record version and hash.

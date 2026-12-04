@@ -19,7 +19,7 @@ Each section lists: the mission, what the deliverable must contain, the checks w
 - Weaknesses and target-architecture proposal.
 
 **Checks:**
-- Layering / boundaries: does UI call the DB directly? Business logic in controllers/routes? Circular dependencies (run `npx madge --circular` / `pydeps` / `go vet` if available → Verified).
+- Layering / boundaries: does UI call the DB directly? Business logic in controllers/routes? Circular dependencies (with a dependency-graph tool the project already has, such as madge or pydeps, or `go vet` → Verified; otherwise by reading the imports → Observed).
 - Coupling: shared mutable state, god files (largest files by LOC — your discovery notes list them), duplicated logic across modules.
 - Configuration: environment-specific config separated from code? 12-factor basics.
 - Extensibility: how hard to add the next obvious feature? Name the files that would need touching.

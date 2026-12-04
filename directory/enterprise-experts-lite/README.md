@@ -12,12 +12,6 @@ This is the **instructions-only edition**. It contains Markdown and JSON, nothin
 - **Research, if you want it**: newer technologies, AI models, tools and MCP servers that would help this project, each proposal tied to a problem and to pages that were read, with URL and date.
 - **Changes only after your approval**, on a branch, re-checked afterwards.
 
-## Install
-
-```
-/plugin install enterprise-experts-lite --marketplace saradchamas/Enterprise-Experts-by-Sara
-```
-
 ## Use
 
 Open your project and say, for example:
@@ -30,7 +24,7 @@ Output is written to `enterprise-review/<date>/` inside the project.
 
 ## How this edition differs from the full one
 
-| | Lite (this plugin) | Full (GitHub) |
+| | Lite (this plugin) | Full edition |
 |---|---|---|
 | The 23 experts, intake questions, report | Yes | Yes |
 | Evidence log | Kept by Claude, by hand | Written by a program that captures each command's output and hash |
@@ -40,7 +34,7 @@ Output is written to `enterprise-review/<date>/` inside the project.
 
 In short: this edition gives you the method and the report. It cannot give you an independent check that the method was followed. Read the scorecard with that in mind, and open the evidence files.
 
-The full edition, its tests and its evaluation record are at <https://github.com/saradchamas/Enterprise-Experts-by-Sara>.
+The full edition is a separate project by the same author; this plugin does not include it, need it or fetch it.
 
 ## Data handling
 

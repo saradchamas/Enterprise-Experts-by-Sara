@@ -2,6 +2,14 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0.0, minor versions may change the review file formats; each such change is listed under "Breaking".
 
+## Lite plugin 0.6.3 - 2026-12-03
+
+The plugin directory's automated review refused Lite 0.6.2. Changes to the Lite edition only:
+
+- The icon is no longer inside the plugin folder (the review asks for images the plugin does not need to be removed). It is kept at `docs/images/lite-plugin-icon.png`.
+- No text that reads like fetching and running code: commands using `npx` are gone, a static analyser is used only if already set up, external links were removed from the companion list, and the README no longer shows an install command or links to the full edition.
+- The generator and the tests refuse such text and any image or font in the Lite folder.
+
 ## [0.6.2] - 2026-11-20
 
 ### Added
