@@ -1,0 +1,40 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "issue-classifier",
+  "description": "Classifies code findings by severity and whether they can be fixed automatically. Use after code analysis.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "code-review",
+    "triage"
+  ],
+  "keywords": [
+    "classify",
+    "severity",
+    "issues",
+    "identify",
+    "problems"
+  ],
+  "inputs": [
+    {
+      "name": "findings",
+      "type": "code.findings"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "classified",
+      "type": "code.issues.classified"
+    }
+  ],
+  "executor": "builtin:code-classify",
+  "retry_safe": true,
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

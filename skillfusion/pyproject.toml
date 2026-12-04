@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillfusion"
+version = "0.2.0"
+description = "Compile independent AI agent skills into typed, permission-checked, verifiable workflows."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "SkillFusion contributors" }]
+keywords = ["agent-skills", "claude-code", "workflow", "compiler", "orchestration"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+# Two runtime dependencies, both justified:
+#  - PyYAML: SKILL.md frontmatter is YAML (parsed with safe_load only).
+#  - jsonschema: manifests, IR and artifacts are validated against JSON Schema 2020-12.
+dependencies = ["PyYAML>=6.0", "jsonschema>=4.18"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "hypothesis>=6.80", "ruff>=0.4", "mypy>=1.8", "types-PyYAML", "types-jsonschema"]
+
+[project.scripts]
+skillfusion = "skillfusion.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/saradchamas/Enterprise-Experts-by-Sara/tree/main/skillfusion/docs"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+skillfusion = ["schemas/*.json", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: longer-running tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["examples/data/sample_project", "examples/output", ".skillfusion"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+    "S101",   # assert is fine in tests
+    "S603",   # subprocess without shell: we always pass argv lists, never shell=True
+    "RUF012",
+    "UP042",  # (str, Enum) is deliberate: values serialise as plain JSON strings
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B", "SIM", "E501", "RUF059"]
+"benchmarks/**" = ["S", "E501", "SIM905"]
+"scripts/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+files = ["src/skillfusion"]
+
+[[tool.mypy.overrides]]
+module = ["yaml.*", "jsonschema.*"]
+ignore_missing_imports = true

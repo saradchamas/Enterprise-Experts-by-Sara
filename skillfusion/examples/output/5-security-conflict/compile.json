@@ -1,0 +1,136 @@
+{
+  "status": "blocked",
+  "selected_skills": [
+    "webhook-notifier",
+    "credential-auditor"
+  ],
+  "explanation": [
+    "goal delivery.receipt:",
+    "  - delivery.receipt: skill 'webhook-notifier' port 'receipt' (cost 0.02; alternatives: none)",
+    "    - webhook-notifier.payload: skill 'credential-auditor' port 'report' (cost 0.01; alternatives: webhook-notifier (100.01))",
+    "      - credential-auditor.path: user input 'secrets'"
+  ],
+  "parallel_levels": [
+    [
+      "approve_credential_auditor",
+      "approve_webhook_notifier",
+      "in_secrets"
+    ],
+    [
+      "credential_auditor"
+    ],
+    [
+      "webhook_notifier"
+    ]
+  ],
+  "compatibility": [
+    {
+      "from": "in_secrets.value",
+      "to": "credential_auditor.path",
+      "type": "fs.file",
+      "compatibility": "exact"
+    },
+    {
+      "from": "credential_auditor.report",
+      "to": "webhook_notifier.payload",
+      "type": "data.secrets-report",
+      "compatibility": "subtype"
+    }
+  ],
+  "permissions": {
+    "blocked": true,
+    "denied": false,
+    "approvals": [
+      {
+        "token": "approve:webhook_notifier",
+        "kind": "node",
+        "node": "webhook_notifier",
+        "reasons": [
+          "permission 'network' requires approval"
+        ],
+        "satisfied": false,
+        "approvable": true
+      },
+      {
+        "token": "approve:credential_auditor",
+        "kind": "node",
+        "node": "credential_auditor",
+        "reasons": [
+          "permission 'credentials' requires approval"
+        ],
+        "satisfied": false,
+        "approvable": true
+      },
+      {
+        "token": "flow:credential_auditor->webhook_notifier",
+        "kind": "flow",
+        "node": "webhook_notifier",
+        "reasons": [
+          "confidential data originating at 'credential_auditor' would leave the session via ['network'] at 'webhook_notifier'"
+        ],
+        "satisfied": false,
+        "approvable": true
+      }
+    ],
+    "labels": {
+      "in_secrets": "internal",
+      "credential_auditor": "confidential",
+      "webhook_notifier": "confidential"
+    },
+    "permissions": {
+      "webhook_notifier": [
+        "network"
+      ],
+      "credential_auditor": [
+        "file_read",
+        "credentials"
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "SF404",
+        "severity": "warning",
+        "message": "approval required: permission 'network' requires approval",
+        "location": "webhook_notifier",
+        "hint": "pass --approve approve:webhook_notifier"
+      },
+      {
+        "code": "SF404",
+        "severity": "warning",
+        "message": "approval required: permission 'credentials' requires approval",
+        "location": "credential_auditor",
+        "hint": "pass --approve approve:credential_auditor"
+      },
+      {
+        "code": "SF412",
+        "severity": "error",
+        "message": "unsafe information flow blocked: confidential data originating at 'credential_auditor' would leave the session via ['network'] at 'webhook_notifier'",
+        "location": "webhook_notifier",
+        "hint": "Review the data, then re-run with --approve flow:credential_auditor->webhook_notifier"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "SF404",
+      "severity": "warning",
+      "message": "approval required: permission 'network' requires approval",
+      "location": "webhook_notifier",
+      "hint": "pass --approve approve:webhook_notifier"
+    },
+    {
+      "code": "SF404",
+      "severity": "warning",
+      "message": "approval required: permission 'credentials' requires approval",
+      "location": "credential_auditor",
+      "hint": "pass --approve approve:credential_auditor"
+    },
+    {
+      "code": "SF412",
+      "severity": "error",
+      "message": "unsafe information flow blocked: confidential data originating at 'credential_auditor' would leave the session via ['network'] at 'webhook_notifier'",
+      "location": "webhook_notifier",
+      "hint": "Review the data, then re-run with --approve flow:credential_auditor->webhook_notifier"
+    }
+  ]
+}

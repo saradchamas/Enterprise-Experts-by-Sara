@@ -1,0 +1,344 @@
+{
+  "run_id": "20261204-201017-e69051",
+  "run_dir": "/home/claude/skillfusion/examples/output/2-data-to-business-report/runs/20261204-201017-e69051",
+  "status": "completed",
+  "nodes": {
+    "in_data": {
+      "status": "completed",
+      "attempts": 0,
+      "started": 1796407817.8949752,
+      "ended": 1796407817.8957403,
+      "error": null,
+      "outputs": {
+        "value": {
+          "id": "in_data.value",
+          "type": "text.csv",
+          "path": "/home/claude/skillfusion/examples/output/2-data-to-business-report/runs/20261204-201017-e69051/artifacts/in_data__value.csv",
+          "sha256": "1a535ecf9651640e86305fa1534192b20220478dc7555c24b07c591642b383ec",
+          "produced_by": "in_data",
+          "storage": "text",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_data",
+              "kind": "input"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "input",
+      "cache_key": null
+    },
+    "business_report_writer": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.902209,
+      "ended": 1796407817.9034846,
+      "error": null,
+      "outputs": {
+        "report": {
+          "id": "business_report_writer.report",
+          "type": "document.markdown",
+          "path": "/home/claude/skillfusion/examples/output/2-data-to-business-report/runs/20261204-201017-e69051/artifacts/business_report_writer__report.md",
+          "sha256": "bf301e7d3191402314854cc0e6bb6e99a0631f78ca6f47aff83d930393f816c3",
+          "produced_by": "business_report_writer",
+          "storage": "text",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_data",
+              "kind": "input"
+            },
+            {
+              "step": "adapt_csv_to_records",
+              "kind": "adapter",
+              "adapter": "csv-to-records",
+              "lossy": false,
+              "loss_note": "",
+              "preserves": [
+                "all columns",
+                "all rows",
+                "exact numeric text"
+              ]
+            },
+            {
+              "step": "data_validator",
+              "kind": "skill",
+              "skill": "data-validator",
+              "executor": "builtin:data-validate",
+              "skill_sha256": "949af4510af191360589e30558a7411e73584a062fa109c2ecd3334b5b455fe9",
+              "attempt": 1
+            },
+            {
+              "step": "data_analyzer",
+              "kind": "skill",
+              "skill": "data-analyzer",
+              "executor": "builtin:data-analyze",
+              "skill_sha256": "cd8fd679c28a3d5aeb8fb3266843ba94f82ef63736ef6b55931f9ebd3301381e",
+              "attempt": 1
+            },
+            {
+              "step": "business_report_writer",
+              "kind": "skill",
+              "skill": "business-report-writer",
+              "executor": "builtin:report-business",
+              "skill_sha256": "2df142712f38a5ec837a458fb6fd2159f53b05038585f19b52878b321176e5eb",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "b9b80df978e047cec54204f6af61b382e186817496363ef317246cd5b0cbdf98"
+    },
+    "data_analyzer": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.9000623,
+      "ended": 1796407817.9015014,
+      "error": null,
+      "outputs": {
+        "metrics": {
+          "id": "data_analyzer.metrics",
+          "type": "analysis.metrics",
+          "path": "/home/claude/skillfusion/examples/output/2-data-to-business-report/runs/20261204-201017-e69051/artifacts/data_analyzer__metrics.json",
+          "sha256": "d108b01cf5db675705b41d35ca2b1b44af19a4ef19a84fe8e1d493cc2adf00ac",
+          "produced_by": "data_analyzer",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_data",
+              "kind": "input"
+            },
+            {
+              "step": "adapt_csv_to_records",
+              "kind": "adapter",
+              "adapter": "csv-to-records",
+              "lossy": false,
+              "loss_note": "",
+              "preserves": [
+                "all columns",
+                "all rows",
+                "exact numeric text"
+              ]
+            },
+            {
+              "step": "data_validator",
+              "kind": "skill",
+              "skill": "data-validator",
+              "executor": "builtin:data-validate",
+              "skill_sha256": "949af4510af191360589e30558a7411e73584a062fa109c2ecd3334b5b455fe9",
+              "attempt": 1
+            },
+            {
+              "step": "data_analyzer",
+              "kind": "skill",
+              "skill": "data-analyzer",
+              "executor": "builtin:data-analyze",
+              "skill_sha256": "cd8fd679c28a3d5aeb8fb3266843ba94f82ef63736ef6b55931f9ebd3301381e",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "b5b79f85bce3d4c3abe71b0c4f95c0a5034345aebd6674712488365a28a415d0"
+    },
+    "data_validator": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.8977811,
+      "ended": 1796407817.8993063,
+      "error": null,
+      "outputs": {
+        "validated": {
+          "id": "data_validator.validated",
+          "type": "table.records.validated",
+          "path": "/home/claude/skillfusion/examples/output/2-data-to-business-report/runs/20261204-201017-e69051/artifacts/data_validator__validated.json",
+          "sha256": "82363a4099115f7db151afcacc333ff9f4cdc45234cbe6bffba76cd39858de90",
+          "produced_by": "data_validator",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_data",
+              "kind": "input"
+            },
+            {
+              "step": "adapt_csv_to_records",
+              "kind": "adapter",
+              "adapter": "csv-to-records",
+              "lossy": false,
+              "loss_note": "",
+              "preserves": [
+                "all columns",
+                "all rows",
+                "exact numeric text"
+              ]
+            },
+            {
+              "step": "data_validator",
+              "kind": "skill",
+              "skill": "data-validator",
+              "executor": "builtin:data-validate",
+              "skill_sha256": "949af4510af191360589e30558a7411e73584a062fa109c2ecd3334b5b455fe9",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "989b2b8007213a198488c58834afbbb8b8fd861bb40a3d8d474f1ad0af091452"
+    },
+    "adapt_csv_to_records": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.8960714,
+      "ended": 1796407817.8973517,
+      "error": null,
+      "outputs": {
+        "out": {
+          "id": "adapt_csv_to_records.out",
+          "type": "table.records",
+          "path": "/home/claude/skillfusion/examples/output/2-data-to-business-report/runs/20261204-201017-e69051/artifacts/adapt_csv_to_records__out.json",
+          "sha256": "11261bcca0af93a70e3c176a19b3258b07ec0273dd24c41a963c50ea1d42409f",
+          "produced_by": "adapt_csv_to_records",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_data",
+              "kind": "input"
+            },
+            {
+              "step": "adapt_csv_to_records",
+              "kind": "adapter",
+              "adapter": "csv-to-records",
+              "lossy": false,
+              "loss_note": "",
+              "preserves": [
+                "all columns",
+                "all rows",
+                "exact numeric text"
+              ]
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "adapter",
+      "cache_key": "75f10ef4a7569ab7bc70cd133dc3de7404d15a881c3c1a398938ccba58e68cfd"
+    }
+  },
+  "outputs": {
+    "report": {
+      "id": "business_report_writer.report",
+      "type": "document.markdown",
+      "path": "/home/claude/skillfusion/examples/output/2-data-to-business-report/runs/20261204-201017-e69051/artifacts/business_report_writer__report.md",
+      "sha256": "bf301e7d3191402314854cc0e6bb6e99a0631f78ca6f47aff83d930393f816c3",
+      "produced_by": "business_report_writer",
+      "storage": "text",
+      "sensitivity": "internal",
+      "provenance": [
+        {
+          "step": "in_data",
+          "kind": "input"
+        },
+        {
+          "step": "adapt_csv_to_records",
+          "kind": "adapter",
+          "adapter": "csv-to-records",
+          "lossy": false,
+          "loss_note": "",
+          "preserves": [
+            "all columns",
+            "all rows",
+            "exact numeric text"
+          ]
+        },
+        {
+          "step": "data_validator",
+          "kind": "skill",
+          "skill": "data-validator",
+          "executor": "builtin:data-validate",
+          "skill_sha256": "949af4510af191360589e30558a7411e73584a062fa109c2ecd3334b5b455fe9",
+          "attempt": 1
+        },
+        {
+          "step": "data_analyzer",
+          "kind": "skill",
+          "skill": "data-analyzer",
+          "executor": "builtin:data-analyze",
+          "skill_sha256": "cd8fd679c28a3d5aeb8fb3266843ba94f82ef63736ef6b55931f9ebd3301381e",
+          "attempt": 1
+        },
+        {
+          "step": "business_report_writer",
+          "kind": "skill",
+          "skill": "business-report-writer",
+          "executor": "builtin:report-business",
+          "skill_sha256": "2df142712f38a5ec837a458fb6fd2159f53b05038585f19b52878b321176e5eb",
+          "attempt": 1
+        }
+      ]
+    }
+  },
+  "handoff": [],
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "values_preserved",
+        "status": "passed",
+        "detail": "18 computed values appear verbatim"
+      },
+      {
+        "check": "outputs_exist",
+        "status": "passed",
+        "detail": "1 outputs present"
+      },
+      {
+        "check": "schemas_valid",
+        "status": "passed",
+        "detail": "no JSON outputs (text/binary only)"
+      },
+      {
+        "check": "provenance_consistent",
+        "status": "passed",
+        "detail": "hashes and producer chain consistent"
+      }
+    ],
+    "counts": {
+      "passed": 4,
+      "failed": 0,
+      "not_run": 0
+    }
+  },
+  "errors": [],
+  "elapsed_s": 0.0123
+}

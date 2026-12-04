@@ -1,0 +1,316 @@
+{
+  "ir_version": "skillfusion.ir/v1",
+  "name": "review-code-identify-problems-fix-approved",
+  "task": "Review my code, identify problems, fix approved issues, and test the results.",
+  "composition": "multi-skill",
+  "nodes": [
+    {
+      "id": "in_src",
+      "kind": "input",
+      "label": "input src",
+      "executor": "input",
+      "inputs": {},
+      "outputs": {
+        "value": "code.source"
+      },
+      "params": {
+        "is_path": true
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": false,
+      "retry_safe": false,
+      "value": "/home/claude/skillfusion/examples/output/3-software-quality/sample_project"
+    },
+    {
+      "id": "review_summarizer",
+      "kind": "skill",
+      "label": "review-summarizer",
+      "skill": "review-summarizer",
+      "skill_sha256": "7dd86ec6131e5c1cd983fe2c29b9502265bc179b4824b4146ffe16ee2cc0d169",
+      "executor": "builtin:code-summary",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "issues": "code.issues.classified",
+        "tests": "test.report"
+      },
+      "outputs": {
+        "summary": "code.review.summary"
+      },
+      "required_inputs": [
+        "issues",
+        "tests"
+      ],
+      "permissions": [
+        "file_read:sandbox"
+      ],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "issue_classifier",
+      "kind": "skill",
+      "label": "issue-classifier",
+      "skill": "issue-classifier",
+      "skill_sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+      "executor": "builtin:code-classify",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "findings": "code.findings"
+      },
+      "outputs": {
+        "classified": "code.issues.classified"
+      },
+      "required_inputs": [
+        "findings"
+      ],
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "code_analyzer",
+      "kind": "skill",
+      "label": "code-analyzer",
+      "skill": "code-analyzer",
+      "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+      "executor": "builtin:code-analyze",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "source": "code.source"
+      },
+      "outputs": {
+        "findings": "code.findings"
+      },
+      "required_inputs": [
+        "source"
+      ],
+      "permissions": [
+        "file_read"
+      ],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "test_runner",
+      "kind": "skill",
+      "label": "test-runner",
+      "skill": "test-runner",
+      "skill_sha256": "e684f4dbeb517a5118bc7ae39e823a804ac9a58f8cee8f9bd3faff4c0f0d9643",
+      "executor": "builtin:tests-run",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "source": "code.patched"
+      },
+      "outputs": {
+        "report": "test.report"
+      },
+      "required_inputs": [
+        "source"
+      ],
+      "permissions": [
+        "shell_exec:sandbox"
+      ],
+      "requires_approval": [
+        "approve:test_runner"
+      ],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    },
+    {
+      "id": "code_fixer",
+      "kind": "skill",
+      "label": "code-fixer",
+      "skill": "code-fixer",
+      "skill_sha256": "e4092db91f912814786ed5e94385f507eb164532bcf2a3e618c5af9a5b30d3d0",
+      "executor": "builtin:code-fix",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "source": "code.source",
+        "issues": "code.issues.classified"
+      },
+      "outputs": {
+        "patched": "code.patched"
+      },
+      "required_inputs": [
+        "source",
+        "issues"
+      ],
+      "permissions": [
+        "file_read",
+        "file_write:workspace"
+      ],
+      "requires_approval": [
+        "approve:code_fixer"
+      ],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    },
+    {
+      "id": "approve_test_runner",
+      "kind": "approval",
+      "label": "approval for test_runner",
+      "executor": "approval",
+      "inputs": {},
+      "outputs": {},
+      "params": {
+        "token": "approve:test_runner",
+        "reasons": [
+          "permission 'shell_exec:sandbox' requires approval"
+        ]
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    },
+    {
+      "id": "approve_code_fixer",
+      "kind": "approval",
+      "label": "approval for code_fixer",
+      "executor": "approval",
+      "inputs": {},
+      "outputs": {},
+      "params": {
+        "token": "approve:code_fixer",
+        "reasons": [
+          "permission 'file_write:workspace' requires approval"
+        ]
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "in_src.value",
+      "to": "code_analyzer.source",
+      "type": "code.source",
+      "compatibility": "exact"
+    },
+    {
+      "from": "code_analyzer.findings",
+      "to": "issue_classifier.findings",
+      "type": "code.findings",
+      "compatibility": "exact"
+    },
+    {
+      "from": "issue_classifier.classified",
+      "to": "review_summarizer.issues",
+      "type": "code.issues.classified",
+      "compatibility": "exact"
+    },
+    {
+      "from": "in_src.value",
+      "to": "code_fixer.source",
+      "type": "code.source",
+      "compatibility": "exact"
+    },
+    {
+      "from": "issue_classifier.classified",
+      "to": "code_fixer.issues",
+      "type": "code.issues.classified",
+      "compatibility": "exact"
+    },
+    {
+      "from": "code_fixer.patched",
+      "to": "test_runner.source",
+      "type": "code.patched",
+      "compatibility": "exact"
+    },
+    {
+      "from": "test_runner.report",
+      "to": "review_summarizer.tests",
+      "type": "test.report",
+      "compatibility": "exact"
+    }
+  ],
+  "outputs": {
+    "summary": "review_summarizer.summary"
+  },
+  "acceptance": [
+    "approval_before_modification",
+    "tests_passed",
+    "outputs_exist",
+    "schemas_valid",
+    "provenance_consistent"
+  ],
+  "approvals_required": [
+    {
+      "token": "approve:test_runner",
+      "kind": "node",
+      "node": "test_runner",
+      "reasons": [
+        "permission 'shell_exec:sandbox' requires approval"
+      ],
+      "satisfied": false,
+      "approvable": true
+    },
+    {
+      "token": "approve:code_fixer",
+      "kind": "node",
+      "node": "code_fixer",
+      "reasons": [
+        "permission 'file_write:workspace' requires approval"
+      ],
+      "satisfied": false,
+      "approvable": true
+    }
+  ],
+  "provenance": {
+    "compiler": "skillfusion",
+    "registry_fingerprint": "11ed26e98de6a2bb4d3049342e463858181db2035bcb137ba1a498318a621da6",
+    "policy_fingerprint": "0c8dc58a8e72feb11e8e203eedd65023fadeb8dc4e0f1797c7de435ecf1f7a43",
+    "skills": {
+      "review-summarizer": "7dd86ec6131e5c1cd983fe2c29b9502265bc179b4824b4146ffe16ee2cc0d169",
+      "issue-classifier": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+      "code-analyzer": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+      "test-runner": "e684f4dbeb517a5118bc7ae39e823a804ac9a58f8cee8f9bd3faff4c0f0d9643",
+      "code-fixer": "e4092db91f912814786ed5e94385f507eb164532bcf2a3e618c5af9a5b30d3d0"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "review-summarizer",
+  "description": "Summarizes a code review: issues found, fixes applied and test results. Use to report on a code review.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "code-review",
+    "summary"
+  ],
+  "keywords": [
+    "summary",
+    "review",
+    "code",
+    "results"
+  ],
+  "inputs": [
+    {
+      "name": "issues",
+      "type": "code.issues.classified"
+    },
+    {
+      "name": "tests",
+      "type": "test.report"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "code.review.summary"
+    }
+  ],
+  "executor": "builtin:code-summary",
+  "retry_safe": true,
+  "acceptance": [
+    "approval_before_modification"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "pdf-generator",
+  "description": "Renders a Markdown document to a PDF file. Use when the user asks for a PDF.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "pdf"
+  ],
+  "keywords": [
+    "pdf",
+    "render",
+    "export"
+  ],
+  "inputs": [
+    {
+      "name": "document",
+      "type": "document.markdown"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pdf",
+      "type": "application.pdf"
+    }
+  ],
+  "executor": "builtin:pdf-from-markdown",
+  "retry_safe": true,
+  "acceptance": [
+    "pdf_valid"
+  ],
+  "limitations": [
+    "Latin-1 text only; other characters are replaced and disclosed in the run trace."
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

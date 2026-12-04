@@ -1,0 +1,328 @@
+{
+  "version": 2,
+  "entries": {
+    "/home/claude/skillfusion/examples/skills/bilingual-formatter/SKILL.md": {
+      "mtime_ns": 1795768434993287579,
+      "size": 619,
+      "frontmatter": {
+        "name": "bilingual-formatter",
+        "description": "Formats source and translation as one bilingual HTML document with correct lang and RTL/LTR direction. Use for multilingual or bilingual output.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 267,
+      "sha256": "49085baf2b19e7b577fff72d075cc46d21d11a8aca049cef18f7308b960559c5",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/business-report-writer/SKILL.md": {
+      "mtime_ns": 1795768434990312713,
+      "size": 592,
+      "frontmatter": {
+        "name": "business-report-writer",
+        "description": "Writes a business report from computed metrics, quoting every value exactly. Use to create a business report from data analysis.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 254,
+      "sha256": "2df142712f38a5ec837a458fb6fd2159f53b05038585f19b52878b321176e5eb",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/code-analyzer/SKILL.md": {
+      "mtime_ns": 1795768434990697949,
+      "size": 603,
+      "frontmatter": {
+        "name": "code-analyzer",
+        "description": "Statically analyzes Python source code and reports problems (bare except, None comparisons, mutable defaults, debug prints). Use to review code.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 261,
+      "sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/code-fixer/SKILL.md": {
+      "mtime_ns": 1795768434991393293,
+      "size": 567,
+      "frontmatter": {
+        "name": "code-fixer",
+        "description": "Applies safe automatic fixes for classified issues to a sandboxed copy of the code and produces a diff. Use to fix approved issues.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 245,
+      "sha256": "e4092db91f912814786ed5e94385f507eb164532bcf2a3e618c5af9a5b30d3d0",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/content-writer/SKILL.md": {
+      "mtime_ns": 1795768434992299187,
+      "size": 544,
+      "frontmatter": {
+        "name": "content-writer",
+        "description": "Writes original English content from a short brief. Use when the user asks to create content.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 211,
+      "sha256": "0bced406c0b8966bac6a4dd8600f3b65aee02e1cab02eab3a5aa86445fdea5fc",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/credential-auditor/SKILL.md": {
+      "mtime_ns": 1795768434993643627,
+      "size": 528,
+      "frontmatter": {
+        "name": "credential-auditor",
+        "description": "Inventories credentials stored in a local env file (values masked). Use to audit local credentials.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 221,
+      "sha256": "c755945b58783f132e996cf7d5f4e565f34eb3eec4e4e68ca64c63876df85fcf",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/data-analyzer/SKILL.md": {
+      "mtime_ns": 1795768434989995618,
+      "size": 559,
+      "frontmatter": {
+        "name": "data-analyzer",
+        "description": "Computes exact statistics (count, sum, mean, min, max, group totals) over validated tabular data. Use to analyze CSV data.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 239,
+      "sha256": "cd8fd679c28a3d5aeb8fb3266843ba94f82ef63736ef6b55931f9ebd3301381e",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/data-validator/SKILL.md": {
+      "mtime_ns": 1795768434989700096,
+      "size": 594,
+      "frontmatter": {
+        "name": "data-validator",
+        "description": "Validates tabular records (non-empty, consistent numeric columns) before analysis. Use for data quality checks on CSV or spreadsheet data.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 256,
+      "sha256": "949af4510af191360589e30558a7411e73584a062fa109c2ecd3334b5b455fe9",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/evidence-validator/SKILL.md": {
+      "mtime_ns": 1795768434988034971,
+      "size": 560,
+      "frontmatter": {
+        "name": "evidence-validator",
+        "description": "Validates research findings: every claim must cite a known source. Use after research and before writing documents.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 237,
+      "sha256": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/issue-classifier/SKILL.md": {
+      "mtime_ns": 1795768434991042089,
+      "size": 534,
+      "frontmatter": {
+        "name": "issue-classifier",
+        "description": "Classifies code findings by severity and whether they can be fixed automatically. Use after code analysis.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 226,
+      "sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/pdf-generator/SKILL.md": {
+      "mtime_ns": 1795768434989392193,
+      "size": 472,
+      "frontmatter": {
+        "name": "pdf-generator",
+        "description": "Renders a Markdown document to a PDF file. Use when the user asks for a PDF.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 193,
+      "sha256": "f8f1961503869bec220d89d7019c4773d67e671d3f4925bfa5453e22db117069",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/presentation-builder/SKILL.md": {
+      "mtime_ns": 1795768434989045200,
+      "size": 566,
+      "frontmatter": {
+        "name": "presentation-builder",
+        "description": "Builds a slide deck (Marp Markdown) from a slide outline. Use when the user wants a presentation, slides or a deck.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 239,
+      "sha256": "9aad4b893d353a93ce3222d81e2dede137cd650cfd5cb25ebca07657431d2f05",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/report-writer/SKILL.md": {
+      "mtime_ns": 1795768434988665052,
+      "size": 654,
+      "frontmatter": {
+        "name": "report-writer",
+        "description": "Turns validated research findings into a structured Markdown report with summary, findings and references. Use to create a structured report or document from research.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 284,
+      "sha256": "c4c8eba42f2b176582c89b0fac2d8b84763c44bc9bfa3ebd209b085922ad6517",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/research-assistant/SKILL.md": {
+      "mtime_ns": 1795768434987106327,
+      "size": 629,
+      "frontmatter": {
+        "name": "research-assistant",
+        "description": "Researches a topic from a local, curated source corpus and returns findings with citations. Use when the user asks to research or investigate a topic.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 272,
+      "sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/review-summarizer/SKILL.md": {
+      "mtime_ns": 1795768434992000473,
+      "size": 529,
+      "frontmatter": {
+        "name": "review-summarizer",
+        "description": "Summarizes a code review: issues found, fixes applied and test results. Use to report on a code review.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 224,
+      "sha256": "7dd86ec6131e5c1cd983fe2c29b9502265bc179b4824b4146ffe16ee2cc0d169",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/test-runner/SKILL.md": {
+      "mtime_ns": 1795768434991704161,
+      "size": 522,
+      "frontmatter": {
+        "name": "test-runner",
+        "description": "Runs the unittest suite of a patched code tree inside the sandbox and reports results. Use to test changes.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 222,
+      "sha256": "e684f4dbeb517a5118bc7ae39e823a804ac9a58f8cee8f9bd3faff4c0f0d9643",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/translation-reviewer/SKILL.md": {
+      "mtime_ns": 1795768434992948326,
+      "size": 627,
+      "frontmatter": {
+        "name": "translation-reviewer",
+        "description": "Reviews a translation against its source for structural fidelity (paragraphs, numbers, script). Use to check a translation preserves the original.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 270,
+      "sha256": "03ef76c1116d411cba07858880efeff0f5a64086d433f114f59fadbd0e10507c",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/translator/SKILL.md": {
+      "mtime_ns": 1795768434992654187,
+      "size": 596,
+      "frontmatter": {
+        "name": "translator",
+        "description": "Translates content into Arabic, preserving meaning, numbers and paragraph structure. Use for English to Arabic translation.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 237,
+      "sha256": "02f9334195a6030c25bec06456e4bc0c91f228ae44af6854fe0fde5ebd6c3cb5",
+      "injection_flags": [],
+      "diagnostics": []
+    },
+    "/home/claude/skillfusion/examples/skills/webhook-notifier/SKILL.md": {
+      "mtime_ns": 1795768434993975628,
+      "size": 507,
+      "frontmatter": {
+        "name": "webhook-notifier",
+        "description": "Sends a JSON payload to a configured HTTPS webhook. Use to send or post results to a webhook.",
+        "license": "MIT",
+        "metadata": {
+          "version": "1.0.0",
+          "author": "skillfusion-examples"
+        }
+      },
+      "body_offset": 213,
+      "sha256": "9857cf4948ff58456364baebc86121b0cf4a5fb84ac6eb32159aac20811ae883",
+      "injection_flags": [],
+      "diagnostics": []
+    }
+  }
+}

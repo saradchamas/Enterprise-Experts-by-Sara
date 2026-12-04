@@ -1,0 +1,51 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "research-assistant",
+  "description": "Researches a topic from a local, curated source corpus and returns findings with citations. Use when the user asks to research or investigate a topic.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "research"
+  ],
+  "keywords": [
+    "research",
+    "topic",
+    "findings",
+    "citations",
+    "evidence"
+  ],
+  "inputs": [
+    {
+      "name": "topic",
+      "type": "text.topic"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "findings",
+      "type": "research.findings"
+    }
+  ],
+  "executor": "builtin:fixture-research",
+  "params": {
+    "corpus": "@skill/assets/corpus.json"
+  },
+  "permissions": [
+    "file_read"
+  ],
+  "retry_safe": true,
+  "acceptance": [
+    "citations_preserved"
+  ],
+  "limitations": [
+    "Uses a local mock corpus; does not browse the web."
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

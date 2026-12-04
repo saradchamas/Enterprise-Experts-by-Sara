@@ -1,0 +1,1 @@
+"""SkillFusion contracts package."""

@@ -1,0 +1,6 @@
+{
+  "skill_dirs": ["skills"],
+  "trusted_dirs": ["skills"],
+  "include_default_locations": false,
+  "history": {"enabled": false}
+}

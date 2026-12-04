@@ -1,0 +1,67 @@
+[
+  {
+    "example": "1-research-to-presentation",
+    "compile_status": "ok",
+    "run_statuses": [
+      "completed"
+    ],
+    "skills": [
+      "presentation-builder",
+      "report-writer",
+      "evidence-validator",
+      "research-assistant"
+    ]
+  },
+  {
+    "example": "2-data-to-business-report",
+    "compile_status": "ok",
+    "run_statuses": [
+      "completed"
+    ],
+    "skills": [
+      "business-report-writer",
+      "data-analyzer",
+      "data-validator"
+    ]
+  },
+  {
+    "example": "3-software-quality",
+    "compile_status": "needs-approval",
+    "run_statuses": [
+      "awaiting_approval",
+      "completed"
+    ],
+    "skills": [
+      "review-summarizer",
+      "issue-classifier",
+      "code-analyzer",
+      "test-runner",
+      "code-fixer"
+    ]
+  },
+  {
+    "example": "4-multilingual-content",
+    "compile_status": "ok",
+    "run_statuses": [
+      "delegated",
+      "completed"
+    ],
+    "skills": [
+      "bilingual-formatter",
+      "translation-reviewer",
+      "content-writer",
+      "translator"
+    ]
+  },
+  {
+    "example": "5-security-conflict",
+    "compile_status": "blocked",
+    "run_statuses": [
+      "blocked"
+    ],
+    "skills": [
+      "webhook-notifier",
+      "credential-auditor"
+    ]
+  }
+]

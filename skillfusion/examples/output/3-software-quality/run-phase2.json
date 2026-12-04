@@ -1,0 +1,516 @@
+{
+  "run_id": "20261204-201017-e9d149",
+  "run_dir": "/home/claude/skillfusion/examples/output/3-software-quality/runs/20261204-201017-e9d149",
+  "status": "completed",
+  "nodes": {
+    "in_src": {
+      "status": "completed",
+      "attempts": 0,
+      "started": 1796407817.9341788,
+      "ended": 1796407817.9374819,
+      "error": null,
+      "outputs": {
+        "value": {
+          "id": "in_src.value",
+          "type": "code.source",
+          "path": "/home/claude/skillfusion/examples/output/3-software-quality/sample_project",
+          "sha256": "b209106054a45cba87bcd877e17f3d50623791a6bd52fcc8ee9f3057df195125",
+          "produced_by": "in_src",
+          "storage": "directory",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_src",
+              "kind": "input"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "input",
+      "cache_key": null
+    },
+    "review_summarizer": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.9956028,
+      "ended": 1796407817.9971297,
+      "error": null,
+      "outputs": {
+        "summary": {
+          "id": "review_summarizer.summary",
+          "type": "code.review.summary",
+          "path": "/home/claude/skillfusion/examples/output/3-software-quality/runs/20261204-201017-e9d149/artifacts/review_summarizer__summary.md",
+          "sha256": "ca4b3e130f4810b5c382096417770940dd3d372478830d1ad1359cf54757456a",
+          "produced_by": "review_summarizer",
+          "storage": "text",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "code_analyzer",
+              "kind": "skill",
+              "skill": "code-analyzer",
+              "executor": "builtin:code-analyze",
+              "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+              "attempt": 1
+            },
+            {
+              "step": "issue_classifier",
+              "kind": "skill",
+              "skill": "issue-classifier",
+              "executor": "builtin:code-classify",
+              "skill_sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+              "attempt": 1
+            },
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "code_analyzer",
+              "kind": "skill",
+              "skill": "code-analyzer",
+              "executor": "builtin:code-analyze",
+              "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+              "attempt": 1
+            },
+            {
+              "step": "issue_classifier",
+              "kind": "skill",
+              "skill": "issue-classifier",
+              "executor": "builtin:code-classify",
+              "skill_sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+              "attempt": 1
+            },
+            {
+              "step": "code_fixer",
+              "kind": "skill",
+              "skill": "code-fixer",
+              "executor": "builtin:code-fix",
+              "skill_sha256": "e4092db91f912814786ed5e94385f507eb164532bcf2a3e618c5af9a5b30d3d0",
+              "attempt": 1
+            },
+            {
+              "step": "test_runner",
+              "kind": "skill",
+              "skill": "test-runner",
+              "executor": "builtin:tests-run",
+              "skill_sha256": "e684f4dbeb517a5118bc7ae39e823a804ac9a58f8cee8f9bd3faff4c0f0d9643",
+              "attempt": 1
+            },
+            {
+              "step": "review_summarizer",
+              "kind": "skill",
+              "skill": "review-summarizer",
+              "executor": "builtin:code-summary",
+              "skill_sha256": "7dd86ec6131e5c1cd983fe2c29b9502265bc179b4824b4146ffe16ee2cc0d169",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "0b65c424c8b88f49f0ed9e9b8f75df5a342b2b42df860a1aec1c6f8d6012107a"
+    },
+    "issue_classifier": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.9249334,
+      "ended": 1796407817.9262848,
+      "error": null,
+      "outputs": {
+        "classified": {
+          "id": "issue_classifier.classified",
+          "type": "code.issues.classified",
+          "path": "/home/claude/skillfusion/examples/output/3-software-quality/runs/20261204-201017-e9d149/artifacts/issue_classifier__classified.json",
+          "sha256": "4206b710198e951aea3ecf6a5f2ea98dbc313160d14b04b4309d2d3213bf0eff",
+          "produced_by": "issue_classifier",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "code_analyzer",
+              "kind": "skill",
+              "skill": "code-analyzer",
+              "executor": "builtin:code-analyze",
+              "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+              "attempt": 1
+            },
+            {
+              "step": "issue_classifier",
+              "kind": "skill",
+              "skill": "issue-classifier",
+              "executor": "builtin:code-classify",
+              "skill_sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "39dbef8bd05b4ce985437383b1c278a8dc650501ccdd069962073b34326b7b4a"
+    },
+    "code_analyzer": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.9215431,
+      "ended": 1796407817.9240346,
+      "error": null,
+      "outputs": {
+        "findings": {
+          "id": "code_analyzer.findings",
+          "type": "code.findings",
+          "path": "/home/claude/skillfusion/examples/output/3-software-quality/runs/20261204-201017-e9d149/artifacts/code_analyzer__findings.json",
+          "sha256": "f2f4d872ebb5cf572a8235be43a02ebf95108f8d352e2ed1a1b1b32ba38122c2",
+          "produced_by": "code_analyzer",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "code_analyzer",
+              "kind": "skill",
+              "skill": "code-analyzer",
+              "executor": "builtin:code-analyze",
+              "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "120ca14685d4bb5cf2851d0ce33a16784d0ced75bc97439ed1fa9e67eac0d282"
+    },
+    "test_runner": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.941674,
+      "ended": 1796407817.994576,
+      "error": null,
+      "outputs": {
+        "report": {
+          "id": "test_runner.report",
+          "type": "test.report",
+          "path": "/home/claude/skillfusion/examples/output/3-software-quality/runs/20261204-201017-e9d149/artifacts/test_runner__report.json",
+          "sha256": "050390927ecb8c5908c0605eddf6e78b02af5cbe26d077ac544544c9633d11c0",
+          "produced_by": "test_runner",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "code_analyzer",
+              "kind": "skill",
+              "skill": "code-analyzer",
+              "executor": "builtin:code-analyze",
+              "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+              "attempt": 1
+            },
+            {
+              "step": "issue_classifier",
+              "kind": "skill",
+              "skill": "issue-classifier",
+              "executor": "builtin:code-classify",
+              "skill_sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+              "attempt": 1
+            },
+            {
+              "step": "code_fixer",
+              "kind": "skill",
+              "skill": "code-fixer",
+              "executor": "builtin:code-fix",
+              "skill_sha256": "e4092db91f912814786ed5e94385f507eb164532bcf2a3e618c5af9a5b30d3d0",
+              "attempt": 1
+            },
+            {
+              "step": "test_runner",
+              "kind": "skill",
+              "skill": "test-runner",
+              "executor": "builtin:tests-run",
+              "skill_sha256": "e684f4dbeb517a5118bc7ae39e823a804ac9a58f8cee8f9bd3faff4c0f0d9643",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": [
+            "approve:test_runner"
+          ]
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "aabe759b1b7104ca649252604940d2789b8a3f0f637dbeaadf75de10f71202c3"
+    },
+    "code_fixer": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.9371936,
+      "ended": 1796407817.9408944,
+      "error": null,
+      "outputs": {
+        "patched": {
+          "id": "code_fixer.patched",
+          "type": "code.patched",
+          "path": "/home/claude/skillfusion/examples/output/3-software-quality/runs/20261204-201017-e9d149/sandbox/code_fixer/patched",
+          "sha256": "1d65c85b5c0cd665ac73a48bb8cd26278ca1c0acc9740c4363036d1b0f52e1cc",
+          "produced_by": "code_fixer",
+          "storage": "directory",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "in_src",
+              "kind": "input"
+            },
+            {
+              "step": "code_analyzer",
+              "kind": "skill",
+              "skill": "code-analyzer",
+              "executor": "builtin:code-analyze",
+              "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+              "attempt": 1
+            },
+            {
+              "step": "issue_classifier",
+              "kind": "skill",
+              "skill": "issue-classifier",
+              "executor": "builtin:code-classify",
+              "skill_sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+              "attempt": 1
+            },
+            {
+              "step": "code_fixer",
+              "kind": "skill",
+              "skill": "code-fixer",
+              "executor": "builtin:code-fix",
+              "skill_sha256": "e4092db91f912814786ed5e94385f507eb164532bcf2a3e618c5af9a5b30d3d0",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": [
+            "approve:code_fixer"
+          ]
+        },
+        {
+          "message": "fixes applied to sandbox copy",
+          "applied": [
+            "calc.py:7:SFC001",
+            "calc.py:12:SFC002"
+          ],
+          "original_untouched": "/home/claude/skillfusion/examples/output/3-software-quality/sample_project"
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "41870606cfd2df379a85f13690fc7c8f31ad69038e2a59694dd2a4b3e910491f"
+    },
+    "approve_test_runner": {
+      "status": "completed",
+      "attempts": 0,
+      "started": 1796407817.9339108,
+      "ended": 1796407817.9346585,
+      "error": null,
+      "outputs": {},
+      "events": [
+        {
+          "approved_with": []
+        },
+        {
+          "approved": "approve:test_runner",
+          "by": "explicit --approve",
+          "at": 1796407817.93455
+        }
+      ],
+      "mode": "approval",
+      "cache_key": null
+    },
+    "approve_code_fixer": {
+      "status": "completed",
+      "attempts": 0,
+      "started": 1796407817.9335983,
+      "ended": 1796407817.9361098,
+      "error": null,
+      "outputs": {},
+      "events": [
+        {
+          "approved_with": []
+        },
+        {
+          "approved": "approve:code_fixer",
+          "by": "explicit --approve",
+          "at": 1796407817.9341342
+        }
+      ],
+      "mode": "approval",
+      "cache_key": null
+    }
+  },
+  "outputs": {
+    "summary": {
+      "id": "review_summarizer.summary",
+      "type": "code.review.summary",
+      "path": "/home/claude/skillfusion/examples/output/3-software-quality/runs/20261204-201017-e9d149/artifacts/review_summarizer__summary.md",
+      "sha256": "ca4b3e130f4810b5c382096417770940dd3d372478830d1ad1359cf54757456a",
+      "produced_by": "review_summarizer",
+      "storage": "text",
+      "sensitivity": "internal",
+      "provenance": [
+        {
+          "step": "in_src",
+          "kind": "input"
+        },
+        {
+          "step": "code_analyzer",
+          "kind": "skill",
+          "skill": "code-analyzer",
+          "executor": "builtin:code-analyze",
+          "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+          "attempt": 1
+        },
+        {
+          "step": "issue_classifier",
+          "kind": "skill",
+          "skill": "issue-classifier",
+          "executor": "builtin:code-classify",
+          "skill_sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+          "attempt": 1
+        },
+        {
+          "step": "in_src",
+          "kind": "input"
+        },
+        {
+          "step": "in_src",
+          "kind": "input"
+        },
+        {
+          "step": "code_analyzer",
+          "kind": "skill",
+          "skill": "code-analyzer",
+          "executor": "builtin:code-analyze",
+          "skill_sha256": "640a51ed09bfc26f3821c3b0ab47183f0d2d4b22cbb5083f21ac6b1ac507c74c",
+          "attempt": 1
+        },
+        {
+          "step": "issue_classifier",
+          "kind": "skill",
+          "skill": "issue-classifier",
+          "executor": "builtin:code-classify",
+          "skill_sha256": "8fae63f3f2e36001306417f18656c914e03e6db5be48eee07af6f85d8aaaccc6",
+          "attempt": 1
+        },
+        {
+          "step": "code_fixer",
+          "kind": "skill",
+          "skill": "code-fixer",
+          "executor": "builtin:code-fix",
+          "skill_sha256": "e4092db91f912814786ed5e94385f507eb164532bcf2a3e618c5af9a5b30d3d0",
+          "attempt": 1
+        },
+        {
+          "step": "test_runner",
+          "kind": "skill",
+          "skill": "test-runner",
+          "executor": "builtin:tests-run",
+          "skill_sha256": "e684f4dbeb517a5118bc7ae39e823a804ac9a58f8cee8f9bd3faff4c0f0d9643",
+          "attempt": 1
+        },
+        {
+          "step": "review_summarizer",
+          "kind": "skill",
+          "skill": "review-summarizer",
+          "executor": "builtin:code-summary",
+          "skill_sha256": "7dd86ec6131e5c1cd983fe2c29b9502265bc179b4824b4146ffe16ee2cc0d169",
+          "attempt": 1
+        }
+      ]
+    }
+  },
+  "handoff": [],
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "approval_before_modification",
+        "status": "passed",
+        "detail": "2 gated steps started only with their approvals granted"
+      },
+      {
+        "check": "tests_passed",
+        "status": "passed",
+        "detail": "all test reports passed"
+      },
+      {
+        "check": "outputs_exist",
+        "status": "passed",
+        "detail": "1 outputs present"
+      },
+      {
+        "check": "schemas_valid",
+        "status": "passed",
+        "detail": "no JSON outputs (text/binary only)"
+      },
+      {
+        "check": "provenance_consistent",
+        "status": "passed",
+        "detail": "hashes and producer chain consistent"
+      }
+    ],
+    "counts": {
+      "passed": 5,
+      "failed": 0,
+      "not_run": 0
+    }
+  },
+  "errors": [],
+  "elapsed_s": 0.0725
+}

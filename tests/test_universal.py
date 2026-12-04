@@ -662,7 +662,7 @@ class FixesFromTheSelfReview(unittest.TestCase):
         self.assertEqual({s["adapter"] for s in d["stacks"]}, {"python"})
         self.assertFalse(d["flags"]["has_ai"] or d["flags"]["has_database"] or d["flags"]["has_ui"])
         self.assertEqual(d["secrets"], [])
-        self.assertEqual(discover(repo, exclude=["tests", "tools"])["test_files"], 0)
+        self.assertEqual(discover(repo, exclude=["tests", "tools", "skillfusion"])["test_files"], 0)
         plain = self.root / "p"
         (plain / "tests").mkdir(parents=True)
         (plain / "pyproject.toml").write_text('[project]\nname = "x"\n')

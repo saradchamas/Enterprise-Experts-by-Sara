@@ -1,0 +1,12 @@
+flowchart LR
+  in_topic[/"input topic"/]
+  presentation_builder["presentation-builder · deterministic"]
+  report_writer["report-writer · deterministic"]
+  evidence_validator["evidence-validator · deterministic"]
+  research_assistant["research-assistant · deterministic"]
+  adapt_markdown_to_outline(["adapter markdown-to-outline"])
+  in_topic -->|text.plain| research_assistant
+  research_assistant -->|research.findings| evidence_validator
+  evidence_validator -->|research.findings.validated| report_writer
+  report_writer -->|document.markdown| adapt_markdown_to_outline
+  adapt_markdown_to_outline -.->|presentation.outline| presentation_builder

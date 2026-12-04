@@ -1,0 +1,462 @@
+{
+  "run_id": "20261204-201017-3899fd",
+  "run_dir": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd",
+  "status": "completed",
+  "nodes": {
+    "in_topic": {
+      "status": "completed",
+      "attempts": 0,
+      "started": 1796407817.8687048,
+      "ended": 1796407817.869741,
+      "error": null,
+      "outputs": {
+        "value": {
+          "id": "in_topic.value",
+          "type": "text.plain",
+          "path": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd/artifacts/in_topic__value.txt",
+          "sha256": "de8bc3ce6ebb4b62f6b26f046aee4571ea68e287c50477df8c6a5720e5e36da8",
+          "produced_by": "in_topic",
+          "storage": "text",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_topic",
+              "kind": "input"
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "input",
+      "cache_key": null
+    },
+    "presentation_builder": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.8790987,
+      "ended": 1796407817.8803205,
+      "error": null,
+      "outputs": {
+        "slides": {
+          "id": "presentation_builder.slides",
+          "type": "presentation.slides",
+          "path": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd/artifacts/presentation_builder__slides.slides.md",
+          "sha256": "ba90896229679eba18f7850b0386c506a493681b8ba2e4fc1c973174b374cd34",
+          "produced_by": "presentation_builder",
+          "storage": "text",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_topic",
+              "kind": "input"
+            },
+            {
+              "step": "research_assistant",
+              "kind": "skill",
+              "skill": "research-assistant",
+              "executor": "builtin:fixture-research",
+              "skill_sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+              "attempt": 1
+            },
+            {
+              "step": "evidence_validator",
+              "kind": "skill",
+              "skill": "evidence-validator",
+              "executor": "builtin:evidence-validate",
+              "skill_sha256": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+              "attempt": 1
+            },
+            {
+              "step": "report_writer",
+              "kind": "skill",
+              "skill": "report-writer",
+              "executor": "builtin:doc-from-findings",
+              "skill_sha256": "c4c8eba42f2b176582c89b0fac2d8b84763c44bc9bfa3ebd209b085922ad6517",
+              "attempt": 1
+            },
+            {
+              "step": "adapt_markdown_to_outline",
+              "kind": "adapter",
+              "adapter": "markdown-to-outline",
+              "lossy": true,
+              "loss_note": "paragraph prose is condensed to bullet lines; inline formatting kept",
+              "preserves": [
+                "title",
+                "section headings",
+                "list items",
+                "citation markers"
+              ]
+            },
+            {
+              "step": "presentation_builder",
+              "kind": "skill",
+              "skill": "presentation-builder",
+              "executor": "builtin:slides-from-outline",
+              "skill_sha256": "9aad4b893d353a93ce3222d81e2dede137cd650cfd5cb25ebca07657431d2f05",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "23d4cd2ce267393265f574d202a6957c4b133dda7d0d8bd904e5370f94acdcef"
+    },
+    "report_writer": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.8751533,
+      "ended": 1796407817.8765485,
+      "error": null,
+      "outputs": {
+        "report": {
+          "id": "report_writer.report",
+          "type": "document.markdown",
+          "path": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd/artifacts/report_writer__report.md",
+          "sha256": "96456906f902d3d3a0e2d10a65b5e0e1b2864b0cfc7ff652942f89ebbab5cab7",
+          "produced_by": "report_writer",
+          "storage": "text",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_topic",
+              "kind": "input"
+            },
+            {
+              "step": "research_assistant",
+              "kind": "skill",
+              "skill": "research-assistant",
+              "executor": "builtin:fixture-research",
+              "skill_sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+              "attempt": 1
+            },
+            {
+              "step": "evidence_validator",
+              "kind": "skill",
+              "skill": "evidence-validator",
+              "executor": "builtin:evidence-validate",
+              "skill_sha256": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+              "attempt": 1
+            },
+            {
+              "step": "report_writer",
+              "kind": "skill",
+              "skill": "report-writer",
+              "executor": "builtin:doc-from-findings",
+              "skill_sha256": "c4c8eba42f2b176582c89b0fac2d8b84763c44bc9bfa3ebd209b085922ad6517",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "d832c99eed395ccf2415f4755b1f3b5536a765d6ab8ad916861e0738cef32268"
+    },
+    "evidence_validator": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.8727322,
+      "ended": 1796407817.874458,
+      "error": null,
+      "outputs": {
+        "validated": {
+          "id": "evidence_validator.validated",
+          "type": "research.findings.validated",
+          "path": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd/artifacts/evidence_validator__validated.json",
+          "sha256": "1f23e54795cb2ccaff00fe8e4ac9834419079e0e1979cb31931882addb1ff470",
+          "produced_by": "evidence_validator",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_topic",
+              "kind": "input"
+            },
+            {
+              "step": "research_assistant",
+              "kind": "skill",
+              "skill": "research-assistant",
+              "executor": "builtin:fixture-research",
+              "skill_sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+              "attempt": 1
+            },
+            {
+              "step": "evidence_validator",
+              "kind": "skill",
+              "skill": "evidence-validator",
+              "executor": "builtin:evidence-validate",
+              "skill_sha256": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "46c4670deaf5ac4d88812960cddbf31a941588bd1936f8b921bab28b2e9d519a"
+    },
+    "research_assistant": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.8701913,
+      "ended": 1796407817.8722265,
+      "error": null,
+      "outputs": {
+        "findings": {
+          "id": "research_assistant.findings",
+          "type": "research.findings",
+          "path": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd/artifacts/research_assistant__findings.json",
+          "sha256": "55b9509c0c549d595f5728f2ead6c31fd1cce19f5e62e46c93fe2d40fbbb0a5c",
+          "produced_by": "research_assistant",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_topic",
+              "kind": "input"
+            },
+            {
+              "step": "research_assistant",
+              "kind": "skill",
+              "skill": "research-assistant",
+              "executor": "builtin:fixture-research",
+              "skill_sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+              "attempt": 1
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "deterministic",
+      "cache_key": "694c4e485f51f1d52494eac22756f993e686e6f36fa29f056ea19c75415d67eb"
+    },
+    "adapt_markdown_to_outline": {
+      "status": "completed",
+      "attempts": 1,
+      "started": 1796407817.8773348,
+      "ended": 1796407817.8783803,
+      "error": null,
+      "outputs": {
+        "out": {
+          "id": "adapt_markdown_to_outline.out",
+          "type": "presentation.outline",
+          "path": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd/artifacts/adapt_markdown_to_outline__out.json",
+          "sha256": "3b07f2979a49040d46d2c0d778ea6e3642abdee13343858e98081697370570b5",
+          "produced_by": "adapt_markdown_to_outline",
+          "storage": "json",
+          "sensitivity": "internal",
+          "provenance": [
+            {
+              "step": "in_topic",
+              "kind": "input"
+            },
+            {
+              "step": "research_assistant",
+              "kind": "skill",
+              "skill": "research-assistant",
+              "executor": "builtin:fixture-research",
+              "skill_sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+              "attempt": 1
+            },
+            {
+              "step": "evidence_validator",
+              "kind": "skill",
+              "skill": "evidence-validator",
+              "executor": "builtin:evidence-validate",
+              "skill_sha256": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+              "attempt": 1
+            },
+            {
+              "step": "report_writer",
+              "kind": "skill",
+              "skill": "report-writer",
+              "executor": "builtin:doc-from-findings",
+              "skill_sha256": "c4c8eba42f2b176582c89b0fac2d8b84763c44bc9bfa3ebd209b085922ad6517",
+              "attempt": 1
+            },
+            {
+              "step": "adapt_markdown_to_outline",
+              "kind": "adapter",
+              "adapter": "markdown-to-outline",
+              "lossy": true,
+              "loss_note": "paragraph prose is condensed to bullet lines; inline formatting kept",
+              "preserves": [
+                "title",
+                "section headings",
+                "list items",
+                "citation markers"
+              ]
+            }
+          ]
+        }
+      },
+      "events": [
+        {
+          "approved_with": []
+        }
+      ],
+      "mode": "adapter",
+      "cache_key": "3529706c6b60eb1380a21dae367cdd5717f8dbf4ad2d73ffba07e25c2e87433b"
+    }
+  },
+  "outputs": {
+    "slides": {
+      "id": "presentation_builder.slides",
+      "type": "presentation.slides",
+      "path": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd/artifacts/presentation_builder__slides.slides.md",
+      "sha256": "ba90896229679eba18f7850b0386c506a493681b8ba2e4fc1c973174b374cd34",
+      "produced_by": "presentation_builder",
+      "storage": "text",
+      "sensitivity": "internal",
+      "provenance": [
+        {
+          "step": "in_topic",
+          "kind": "input"
+        },
+        {
+          "step": "research_assistant",
+          "kind": "skill",
+          "skill": "research-assistant",
+          "executor": "builtin:fixture-research",
+          "skill_sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+          "attempt": 1
+        },
+        {
+          "step": "evidence_validator",
+          "kind": "skill",
+          "skill": "evidence-validator",
+          "executor": "builtin:evidence-validate",
+          "skill_sha256": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+          "attempt": 1
+        },
+        {
+          "step": "report_writer",
+          "kind": "skill",
+          "skill": "report-writer",
+          "executor": "builtin:doc-from-findings",
+          "skill_sha256": "c4c8eba42f2b176582c89b0fac2d8b84763c44bc9bfa3ebd209b085922ad6517",
+          "attempt": 1
+        },
+        {
+          "step": "adapt_markdown_to_outline",
+          "kind": "adapter",
+          "adapter": "markdown-to-outline",
+          "lossy": true,
+          "loss_note": "paragraph prose is condensed to bullet lines; inline formatting kept",
+          "preserves": [
+            "title",
+            "section headings",
+            "list items",
+            "citation markers"
+          ]
+        },
+        {
+          "step": "presentation_builder",
+          "kind": "skill",
+          "skill": "presentation-builder",
+          "executor": "builtin:slides-from-outline",
+          "skill_sha256": "9aad4b893d353a93ce3222d81e2dede137cd650cfd5cb25ebca07657431d2f05",
+          "attempt": 1
+        }
+      ]
+    },
+    "report": {
+      "id": "report_writer.report",
+      "type": "document.markdown",
+      "path": "/home/claude/skillfusion/examples/output/1-research-to-presentation/runs/20261204-201017-3899fd/artifacts/report_writer__report.md",
+      "sha256": "96456906f902d3d3a0e2d10a65b5e0e1b2864b0cfc7ff652942f89ebbab5cab7",
+      "produced_by": "report_writer",
+      "storage": "text",
+      "sensitivity": "internal",
+      "provenance": [
+        {
+          "step": "in_topic",
+          "kind": "input"
+        },
+        {
+          "step": "research_assistant",
+          "kind": "skill",
+          "skill": "research-assistant",
+          "executor": "builtin:fixture-research",
+          "skill_sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+          "attempt": 1
+        },
+        {
+          "step": "evidence_validator",
+          "kind": "skill",
+          "skill": "evidence-validator",
+          "executor": "builtin:evidence-validate",
+          "skill_sha256": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+          "attempt": 1
+        },
+        {
+          "step": "report_writer",
+          "kind": "skill",
+          "skill": "report-writer",
+          "executor": "builtin:doc-from-findings",
+          "skill_sha256": "c4c8eba42f2b176582c89b0fac2d8b84763c44bc9bfa3ebd209b085922ad6517",
+          "attempt": 1
+        }
+      ]
+    }
+  },
+  "handoff": [],
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "slides_nonempty",
+        "status": "passed",
+        "detail": "slides present"
+      },
+      {
+        "check": "citations_preserved",
+        "status": "passed",
+        "detail": "2 source ids present in 2 documents"
+      },
+      {
+        "check": "outputs_exist",
+        "status": "passed",
+        "detail": "2 outputs present"
+      },
+      {
+        "check": "schemas_valid",
+        "status": "passed",
+        "detail": "no JSON outputs (text/binary only)"
+      },
+      {
+        "check": "provenance_consistent",
+        "status": "passed",
+        "detail": "hashes and producer chain consistent"
+      }
+    ],
+    "counts": {
+      "passed": 5,
+      "failed": 0,
+      "not_run": 0
+    }
+  },
+  "errors": [],
+  "elapsed_s": 0.0178
+}

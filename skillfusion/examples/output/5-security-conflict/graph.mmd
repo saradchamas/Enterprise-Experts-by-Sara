@@ -1,0 +1,10 @@
+flowchart LR
+  in_secrets[/"input secrets"/]
+  webhook_notifier["webhook-notifier · deterministic"]
+  credential_auditor["credential-auditor · deterministic"]
+  approve_webhook_notifier{{"approval for webhook_notifier"}}
+  approve_credential_auditor{{"approval for credential_auditor"}}
+  in_secrets -->|fs.file| credential_auditor
+  credential_auditor -->|data.secrets-report| webhook_notifier
+  approve_webhook_notifier ==> webhook_notifier
+  approve_credential_auditor ==> credential_auditor

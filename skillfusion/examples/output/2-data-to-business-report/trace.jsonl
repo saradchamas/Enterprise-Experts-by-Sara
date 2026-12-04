@@ -1,0 +1,12 @@
+{"ts": 1796407817.894621, "event": "run_started", "run_id": "20261204-201017-e69051", "workflow": "analyze-csv-business-report", "fingerprint": "009e6616ee25e6387e8ae94208526c9057ab3c5e2de06706016668bb70d36050", "resume": false}
+{"ts": 1796407817.895134, "event": "node_started", "node": "in_data", "kind": "input", "executor": "input"}
+{"ts": 1796407817.895629, "event": "node_completed", "node": "in_data"}
+{"ts": 1796407817.896132, "event": "node_started", "node": "adapt_csv_to_records", "kind": "adapter", "executor": "adapter:csv-to-records"}
+{"ts": 1796407817.897178, "event": "node_completed", "node": "adapt_csv_to_records", "lossy": false}
+{"ts": 1796407817.897862, "event": "node_started", "node": "data_validator", "kind": "skill", "executor": "builtin:data-validate"}
+{"ts": 1796407817.899126, "event": "node_completed", "node": "data_validator", "attempts": 1}
+{"ts": 1796407817.900133, "event": "node_started", "node": "data_analyzer", "kind": "skill", "executor": "builtin:data-analyze"}
+{"ts": 1796407817.901365, "event": "node_completed", "node": "data_analyzer", "attempts": 1}
+{"ts": 1796407817.902269, "event": "node_started", "node": "business_report_writer", "kind": "skill", "executor": "builtin:report-business"}
+{"ts": 1796407817.903357, "event": "node_completed", "node": "business_report_writer", "attempts": 1}
+{"ts": 1796407817.905857, "event": "run_finished", "status": "completed", "elapsed_s": 0.0123}

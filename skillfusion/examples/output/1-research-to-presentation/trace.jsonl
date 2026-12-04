@@ -1,0 +1,14 @@
+{"ts": 1796407817.867624, "event": "run_started", "run_id": "20261204-201017-3899fd", "workflow": "research-topic-structured-report-presentation", "fingerprint": "e80949a76bd52981538df77d03e4224965ce943fcba95a237b33b6a777667b7a", "resume": false}
+{"ts": 1796407817.869116, "event": "node_started", "node": "in_topic", "kind": "input", "executor": "input"}
+{"ts": 1796407817.869616, "event": "node_completed", "node": "in_topic"}
+{"ts": 1796407817.870371, "event": "node_started", "node": "research_assistant", "kind": "skill", "executor": "builtin:fixture-research"}
+{"ts": 1796407817.872017, "event": "node_completed", "node": "research_assistant", "attempts": 1}
+{"ts": 1796407817.872842, "event": "node_started", "node": "evidence_validator", "kind": "skill", "executor": "builtin:evidence-validate"}
+{"ts": 1796407817.874316, "event": "node_completed", "node": "evidence_validator", "attempts": 1}
+{"ts": 1796407817.875218, "event": "node_started", "node": "report_writer", "kind": "skill", "executor": "builtin:doc-from-findings"}
+{"ts": 1796407817.876412, "event": "node_completed", "node": "report_writer", "attempts": 1}
+{"ts": 1796407817.877392, "event": "node_started", "node": "adapt_markdown_to_outline", "kind": "adapter", "executor": "adapter:markdown-to-outline"}
+{"ts": 1796407817.87826, "event": "node_completed", "node": "adapt_markdown_to_outline", "lossy": true}
+{"ts": 1796407817.879155, "event": "node_started", "node": "presentation_builder", "kind": "skill", "executor": "builtin:slides-from-outline"}
+{"ts": 1796407817.880198, "event": "node_completed", "node": "presentation_builder", "attempts": 1}
+{"ts": 1796407817.883492, "event": "run_finished", "status": "completed", "elapsed_s": 0.0178}

@@ -1,0 +1,44 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "bilingual-formatter",
+  "description": "Formats source and translation as one bilingual HTML document with correct lang and RTL/LTR direction. Use for multilingual or bilingual output.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "multilingual",
+    "formatting"
+  ],
+  "keywords": [
+    "bilingual",
+    "english",
+    "arabic",
+    "format",
+    "rtl"
+  ],
+  "inputs": [
+    {
+      "name": "reviewed",
+      "type": "translation.reviewed"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "document",
+      "type": "content.bilingual"
+    }
+  ],
+  "executor": "builtin:format-bilingual",
+  "retry_safe": true,
+  "acceptance": [
+    "rtl_markup",
+    "unicode_nfc"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

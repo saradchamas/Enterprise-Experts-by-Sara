@@ -1,0 +1,40 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "translator",
+  "description": "Translates content into Arabic, preserving meaning, numbers and paragraph structure. Use for English to Arabic translation.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "translation"
+  ],
+  "keywords": [
+    "translate",
+    "translation",
+    "arabic",
+    "meaning"
+  ],
+  "inputs": [
+    {
+      "name": "content",
+      "type": "text.content"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "translation",
+      "type": "text.translation"
+    }
+  ],
+  "executor": "claude",
+  "permissions": [
+    "model"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

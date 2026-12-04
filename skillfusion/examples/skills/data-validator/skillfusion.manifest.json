@@ -1,0 +1,40 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "data-validator",
+  "description": "Validates tabular records (non-empty, consistent numeric columns) before analysis. Use for data quality checks on CSV or spreadsheet data.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "data",
+    "validation"
+  ],
+  "keywords": [
+    "data",
+    "validate",
+    "quality",
+    "csv",
+    "records"
+  ],
+  "inputs": [
+    {
+      "name": "records",
+      "type": "table.records"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "validated",
+      "type": "table.records.validated"
+    }
+  ],
+  "executor": "builtin:data-validate",
+  "retry_safe": true,
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

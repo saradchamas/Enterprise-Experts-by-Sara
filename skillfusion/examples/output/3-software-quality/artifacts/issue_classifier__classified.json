@@ -1,0 +1,46 @@
+{
+  "issues": [
+    {
+      "id": "calc.py:15:SFC003",
+      "file": "calc.py",
+      "line": 15,
+      "rule": "SFC003",
+      "message": "mutable default argument",
+      "fixable": false,
+      "severity": "medium"
+    },
+    {
+      "id": "calc.py:7:SFC001",
+      "file": "calc.py",
+      "line": 7,
+      "rule": "SFC001",
+      "message": "bare 'except:' catches SystemExit/KeyboardInterrupt",
+      "fixable": true,
+      "severity": "high"
+    },
+    {
+      "id": "calc.py:12:SFC002",
+      "file": "calc.py",
+      "line": 12,
+      "rule": "SFC002",
+      "message": "comparison to None should use 'is' / 'is not'",
+      "fixable": true,
+      "severity": "medium"
+    }
+  ],
+  "files_scanned": 2,
+  "classification": {
+    "by_severity": {
+      "high": 1,
+      "medium": 2,
+      "low": 0
+    },
+    "auto_fixable": [
+      "calc.py:7:SFC001",
+      "calc.py:12:SFC002"
+    ],
+    "manual": [
+      "calc.py:15:SFC003"
+    ]
+  }
+}

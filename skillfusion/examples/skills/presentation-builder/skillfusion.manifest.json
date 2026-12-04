@@ -1,0 +1,40 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "presentation-builder",
+  "description": "Builds a slide deck (Marp Markdown) from a slide outline. Use when the user wants a presentation, slides or a deck.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "presentation"
+  ],
+  "keywords": [
+    "presentation",
+    "slides",
+    "deck"
+  ],
+  "inputs": [
+    {
+      "name": "outline",
+      "type": "presentation.outline"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "slides",
+      "type": "presentation.slides"
+    }
+  ],
+  "executor": "builtin:slides-from-outline",
+  "retry_safe": true,
+  "acceptance": [
+    "slides_nonempty"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

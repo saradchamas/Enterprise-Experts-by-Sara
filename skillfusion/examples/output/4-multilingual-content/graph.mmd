@@ -1,0 +1,11 @@
+flowchart LR
+  in_brief[/"input brief"/]
+  bilingual_formatter["bilingual-formatter · deterministic"]
+  translation_reviewer["translation-reviewer · deterministic"]
+  content_writer["content-writer · Claude"]
+  translator["translator · Claude"]
+  in_brief -->|text.plain| content_writer
+  content_writer -->|text.content| translation_reviewer
+  content_writer -->|text.content| translator
+  translator -->|text.translation| translation_reviewer
+  translation_reviewer -->|translation.reviewed| bilingual_formatter

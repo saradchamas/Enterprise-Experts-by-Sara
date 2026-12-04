@@ -1,0 +1,45 @@
+{
+  "documents": [
+    {
+      "id": "S1",
+      "title": "Heat pumps and residential decarbonisation (mock source)",
+      "url": "https://example.org/heat-pumps",
+      "tags": [
+        "heat",
+        "pumps",
+        "energy",
+        "decarbonisation"
+      ],
+      "claims": [
+        "Heat pumps move heat rather than generating it, so they deliver more heat energy than the electricity they consume.",
+        "Cold-climate heat pump models keep operating at outdoor temperatures well below freezing."
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Grid impacts of electrified heating (mock source)",
+      "url": "https://example.org/grid",
+      "tags": [
+        "heat",
+        "pumps",
+        "grid",
+        "energy"
+      ],
+      "claims": [
+        "Widespread heat pump adoption shifts peak electricity demand toward winter mornings."
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Unrelated: sourdough fermentation (mock source)",
+      "url": "https://example.org/bread",
+      "tags": [
+        "bread",
+        "fermentation"
+      ],
+      "claims": [
+        "Sourdough relies on wild yeast."
+      ]
+    }
+  ]
+}

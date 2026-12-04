@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "ran": 3,
+  "failures": 0,
+  "returncode": 0,
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover"
+  ],
+  "source": "/home/claude/skillfusion/examples/output/3-software-quality/runs/20261204-201017-e9d149/sandbox/code_fixer/patched",
+  "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+}

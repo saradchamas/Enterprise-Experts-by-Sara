@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillfusion.dev/schemas/capability-manifest.schema.json",
+  "title": "SkillFusion Skill Capability Manifest",
+  "type": "object",
+  "required": ["manifest_version", "skill", "inputs", "outputs"],
+  "additionalProperties": false,
+  "properties": {
+    "manifest_version": {"const": "skillfusion.capability/v1"},
+    "skill": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
+    "description": {"type": "string", "maxLength": 1024},
+    "version": {"type": "string"},
+    "contract_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "tasks": {"type": "array", "items": {"type": "string"}},
+    "keywords": {"type": "array", "items": {"type": "string"}},
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/port"}},
+    "outputs": {"type": "array", "items": {"$ref": "#/$defs/port"}, "minItems": 1},
+    "permissions": {"type": "array", "items": {"type": "string", "pattern": "^[a-z_]+(:[a-z_\\-]+)?$"}},
+    "side_effects": {"type": "array", "items": {"type": "string"}},
+    "tools": {"type": "array", "items": {"type": "string"}},
+    "environment": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "error_conditions": {"type": "array", "items": {"type": "string"}},
+    "retry_safe": {"type": "boolean"},
+    "output_sensitivity": {"enum": ["public", "internal", "confidential", "secret", null]},
+    "executor": {"type": "string", "pattern": "^(claude|builtin:[a-z0-9_.\\-]+)$"},
+    "params": {"type": "object"},
+    "acceptance": {"type": "array", "items": {"type": "string"}},
+    "cost": {"type": "number", "minimum": 0},
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skills": {"type": "array", "items": {"type": "string"}},
+        "optional_skills": {"type": "array", "items": {"type": "string"}},
+        "commands": {"type": "array", "items": {"type": "string", "pattern": "^[A-Za-z0-9_.+\\-]+$"}},
+        "files": {"type": "array", "items": {"type": "string"}},
+        "os": {"type": "array", "items": {"enum": ["linux", "darwin", "windows"]}},
+        "python": {"type": "string", "pattern": "^>=\\d+\\.\\d+$"}
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "disk_mb": {"type": "number", "minimum": 0},
+        "memory_mb": {"type": "number", "minimum": 0},
+        "network": {"type": "boolean"}
+      }
+    },
+    "conflicts_with": {"type": "array", "items": {"type": "string", "pattern": "^[a-z_]+$"}},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {"enum": ["explicit", "reviewed", "extracted", "inferred"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "verified": {"type": "boolean"},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "port": {
+      "type": "object",
+      "required": ["name", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "type": {"type": "string", "pattern": "^[a-z][a-z0-9]*([.\\-][a-z0-9]+)*(@\\d+)?$"},
+        "required": {"type": "boolean"},
+        "description": {"type": "string"},
+        "sensitivity": {"enum": ["public", "internal", "confidential", "secret"]}
+      }
+    }
+  }
+}

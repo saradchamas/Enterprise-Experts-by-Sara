@@ -1,0 +1,114 @@
+{
+  "status": "ok",
+  "selected_skills": [
+    "presentation-builder",
+    "report-writer",
+    "evidence-validator",
+    "research-assistant"
+  ],
+  "explanation": [
+    "goal presentation.slides:",
+    "  - presentation.slides: skill 'presentation-builder' port 'slides' (cost 0.39; alternatives: none)",
+    "    - presentation-builder.outline: skill 'report-writer' port 'report' (cost 0.38, adapted via ['markdown-to-outline']; alternatives: evidence-validator (0.67))",
+    "      - report-writer.findings: skill 'evidence-validator' port 'validated' (cost 0.07; alternatives: none)",
+    "        - evidence-validator.findings: skill 'research-assistant' port 'findings' (cost 0.06; alternatives: evidence-validator (100.01))",
+    "          - research-assistant.topic: user input 'topic'",
+    "goal document.markdown:",
+    "  - document.markdown: skill 'report-writer' port 'report' (cost 0.08; alternatives: none)",
+    "    - report-writer.findings: skill 'evidence-validator' port 'validated' (cost 0.07; alternatives: none)",
+    "      - evidence-validator.findings: skill 'research-assistant' port 'findings' (cost 0.06; alternatives: evidence-validator (100.01))",
+    "        - research-assistant.topic: user input 'topic'"
+  ],
+  "parallel_levels": [
+    [
+      "in_topic"
+    ],
+    [
+      "research_assistant"
+    ],
+    [
+      "evidence_validator"
+    ],
+    [
+      "report_writer"
+    ],
+    [
+      "adapt_markdown_to_outline"
+    ],
+    [
+      "presentation_builder"
+    ]
+  ],
+  "compatibility": [
+    {
+      "from": "in_topic.value",
+      "to": "research_assistant.topic",
+      "type": "text.plain",
+      "compatibility": "subtype",
+      "note": "input bound by name as text.topic"
+    },
+    {
+      "from": "research_assistant.findings",
+      "to": "evidence_validator.findings",
+      "type": "research.findings",
+      "compatibility": "exact"
+    },
+    {
+      "from": "evidence_validator.validated",
+      "to": "report_writer.findings",
+      "type": "research.findings.validated",
+      "compatibility": "exact"
+    },
+    {
+      "from": "report_writer.report",
+      "to": "adapt_markdown_to_outline.in",
+      "type": "document.markdown",
+      "compatibility": "exact"
+    },
+    {
+      "from": "adapt_markdown_to_outline.out",
+      "to": "presentation_builder.outline",
+      "type": "presentation.outline",
+      "compatibility": "adapter",
+      "lossy": true
+    }
+  ],
+  "permissions": {
+    "blocked": false,
+    "denied": false,
+    "approvals": [],
+    "labels": {
+      "in_topic": "internal",
+      "research_assistant": "internal",
+      "evidence_validator": "internal",
+      "report_writer": "internal",
+      "adapt_markdown_to_outline": "internal",
+      "presentation_builder": "internal"
+    },
+    "permissions": {
+      "presentation_builder": [],
+      "report_writer": [],
+      "evidence_validator": [],
+      "research_assistant": [
+        "file_read"
+      ],
+      "adapt_markdown_to_outline": []
+    },
+    "diagnostics": []
+  },
+  "diagnostics": [
+    {
+      "code": "SF205",
+      "severity": "info",
+      "message": "input 'topic' (text.plain) bound by name as text.topic",
+      "location": "in_topic"
+    },
+    {
+      "code": "SF206",
+      "severity": "warning",
+      "message": "lossy conversion document.markdown -> presentation.outline: paragraph prose is condensed to bullet lines; inline formatting kept",
+      "location": "adapt_markdown_to_outline",
+      "hint": "Pass --no-lossy to forbid lossy adapters."
+    }
+  ]
+}

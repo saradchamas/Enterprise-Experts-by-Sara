@@ -1,0 +1,17 @@
+{
+  "source": "Welcome to Sunrise Solar. Over the next 30 days our team will survey your roof, confirm the design with you, and schedule installation.\n\nIf you have questions, call our support line at 01 234 567 or our emergency line at 03 765 432.\n",
+  "translation": "مرحبًا بكم في شركة صن رايز للطاقة الشمسية. خلال الأيام الـ 30 القادمة سيقوم فريقنا بمعاينة سطح منزلكم، وتأكيد التصميم معكم، وتحديد موعد التركيب.\n\nإذا كانت لديكم أي أسئلة، اتصلوا بخط الدعم على الرقم 01 234 567 أو بخط الطوارئ على الرقم 03 765 432.\n",
+  "source_lang": "en",
+  "target_lang": "ar",
+  "review": {
+    "structural_checks": {
+      "paragraph_count_matches": true,
+      "numbers_preserved": true,
+      "target_script_ratio": 1.0,
+      "target_script_ok": true,
+      "no_replacement_chars": true
+    },
+    "method": "deterministic-structural",
+    "semantic_equivalence": "not verified by this step"
+  }
+}

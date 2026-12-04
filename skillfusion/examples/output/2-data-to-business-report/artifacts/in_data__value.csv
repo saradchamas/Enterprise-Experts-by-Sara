@@ -1,0 +1,8 @@
+order_id,region,product,units,revenue
+1001,North,Widget,12,1440.50
+1002,South,Widget,7,840.25
+1003,North,Gadget,3,899.97
+1004,East,Widget,20,2401.00
+1005,South,Gizmo,15,1124.85
+1006,East,Gadget,4,1199.96
+1007,North,Gizmo,9,674.91

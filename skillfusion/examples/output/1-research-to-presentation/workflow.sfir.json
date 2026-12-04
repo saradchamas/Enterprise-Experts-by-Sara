@@ -1,0 +1,233 @@
+{
+  "ir_version": "skillfusion.ir/v1",
+  "name": "research-topic-structured-report-presentation",
+  "task": "Research a topic, create a structured report, and produce a presentation.",
+  "composition": "multi-skill",
+  "nodes": [
+    {
+      "id": "in_topic",
+      "kind": "input",
+      "label": "input topic",
+      "executor": "input",
+      "inputs": {},
+      "outputs": {
+        "value": "text.plain"
+      },
+      "params": {
+        "is_path": false
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": false,
+      "retry_safe": false,
+      "value": "heat pumps and the electricity grid"
+    },
+    {
+      "id": "presentation_builder",
+      "kind": "skill",
+      "label": "presentation-builder",
+      "skill": "presentation-builder",
+      "skill_sha256": "9aad4b893d353a93ce3222d81e2dede137cd650cfd5cb25ebca07657431d2f05",
+      "executor": "builtin:slides-from-outline",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "outline": "presentation.outline"
+      },
+      "outputs": {
+        "slides": "presentation.slides"
+      },
+      "required_inputs": [
+        "outline"
+      ],
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "report_writer",
+      "kind": "skill",
+      "label": "report-writer",
+      "skill": "report-writer",
+      "skill_sha256": "c4c8eba42f2b176582c89b0fac2d8b84763c44bc9bfa3ebd209b085922ad6517",
+      "executor": "builtin:doc-from-findings",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "findings": "research.findings.validated"
+      },
+      "outputs": {
+        "report": "document.markdown"
+      },
+      "required_inputs": [
+        "findings"
+      ],
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "evidence_validator",
+      "kind": "skill",
+      "label": "evidence-validator",
+      "skill": "evidence-validator",
+      "skill_sha256": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+      "executor": "builtin:evidence-validate",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "findings": "research.findings"
+      },
+      "outputs": {
+        "validated": "research.findings.validated"
+      },
+      "required_inputs": [
+        "findings"
+      ],
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "research_assistant",
+      "kind": "skill",
+      "label": "research-assistant",
+      "skill": "research-assistant",
+      "skill_sha256": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb",
+      "executor": "builtin:fixture-research",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "topic": "text.topic"
+      },
+      "outputs": {
+        "findings": "research.findings"
+      },
+      "required_inputs": [
+        "topic"
+      ],
+      "params": {
+        "corpus": "/home/claude/skillfusion/examples/skills/research-assistant/assets/corpus.json"
+      },
+      "permissions": [
+        "file_read"
+      ],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "adapt_markdown_to_outline",
+      "kind": "adapter",
+      "label": "adapter markdown-to-outline",
+      "adapter": "markdown-to-outline",
+      "executor": "adapter:markdown-to-outline",
+      "inputs": {
+        "in": "document.markdown"
+      },
+      "outputs": {
+        "out": "presentation.outline"
+      },
+      "required_inputs": [
+        "in"
+      ],
+      "params": {
+        "lossy": true,
+        "preserves": [
+          "title",
+          "section headings",
+          "list items",
+          "citation markers"
+        ]
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "in_topic.value",
+      "to": "research_assistant.topic",
+      "type": "text.plain",
+      "compatibility": "subtype",
+      "note": "input bound by name as text.topic"
+    },
+    {
+      "from": "research_assistant.findings",
+      "to": "evidence_validator.findings",
+      "type": "research.findings",
+      "compatibility": "exact"
+    },
+    {
+      "from": "evidence_validator.validated",
+      "to": "report_writer.findings",
+      "type": "research.findings.validated",
+      "compatibility": "exact"
+    },
+    {
+      "from": "report_writer.report",
+      "to": "adapt_markdown_to_outline.in",
+      "type": "document.markdown",
+      "compatibility": "exact"
+    },
+    {
+      "from": "adapt_markdown_to_outline.out",
+      "to": "presentation_builder.outline",
+      "type": "presentation.outline",
+      "compatibility": "adapter",
+      "lossy": true
+    }
+  ],
+  "outputs": {
+    "slides": "presentation_builder.slides",
+    "report": "report_writer.report"
+  },
+  "acceptance": [
+    "slides_nonempty",
+    "citations_preserved",
+    "outputs_exist",
+    "schemas_valid",
+    "provenance_consistent"
+  ],
+  "approvals_required": [],
+  "provenance": {
+    "compiler": "skillfusion",
+    "registry_fingerprint": "11ed26e98de6a2bb4d3049342e463858181db2035bcb137ba1a498318a621da6",
+    "policy_fingerprint": "0c8dc58a8e72feb11e8e203eedd65023fadeb8dc4e0f1797c7de435ecf1f7a43",
+    "skills": {
+      "presentation-builder": "9aad4b893d353a93ce3222d81e2dede137cd650cfd5cb25ebca07657431d2f05",
+      "report-writer": "c4c8eba42f2b176582c89b0fac2d8b84763c44bc9bfa3ebd209b085922ad6517",
+      "evidence-validator": "eeba35c4ba6268285be896f5dff30d9e54ada2bac6c15a8d101216f26e6f86c5",
+      "research-assistant": "e8f7f6efb07528338a231f04c8aa4208e1c5e2ede921f12f641bcface757d0fb"
+    }
+  }
+}

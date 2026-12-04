@@ -1,0 +1,18 @@
+{"ts": 1796407818.012498, "event": "run_started", "run_id": "20261204-201018-28e214", "workflow": "content-english-arabic-preserving-original", "fingerprint": "f0f8ce2e4feee697be6d4b1d8910f6aabf36819166917d81550885c987a9dad0", "resume": false}
+{"ts": 1796407818.01311, "event": "node_started", "node": "in_brief", "kind": "input", "executor": "input"}
+{"ts": 1796407818.013567, "event": "node_completed", "node": "in_brief"}
+{"ts": 1796407818.014072, "event": "node_started", "node": "content_writer", "kind": "skill", "executor": "claude"}
+{"ts": 1796407818.014251, "event": "node_delegated", "node": "content_writer", "skill": "content-writer"}
+{"ts": 1796407818.015892, "event": "run_finished", "status": "delegated", "elapsed_s": 0.0049}
+{"ts": 1796407818.01786, "event": "run_started", "run_id": "20261204-201018-28e214", "workflow": "content-english-arabic-preserving-original", "fingerprint": "f0f8ce2e4feee697be6d4b1d8910f6aabf36819166917d81550885c987a9dad0", "resume": true}
+{"ts": 1796407818.018433, "event": "node_started", "node": "in_brief", "kind": "input", "executor": "input"}
+{"ts": 1796407818.018893, "event": "node_completed", "node": "in_brief"}
+{"ts": 1796407818.019584, "event": "node_started", "node": "content_writer", "kind": "skill", "executor": "claude"}
+{"ts": 1796407818.020021, "event": "node_provided", "node": "content_writer", "ports": ["content"]}
+{"ts": 1796407818.02073, "event": "node_started", "node": "translator", "kind": "skill", "executor": "claude"}
+{"ts": 1796407818.021092, "event": "node_provided", "node": "translator", "ports": ["translation"]}
+{"ts": 1796407818.021861, "event": "node_started", "node": "translation_reviewer", "kind": "skill", "executor": "builtin:translation-review"}
+{"ts": 1796407818.02327, "event": "node_completed", "node": "translation_reviewer", "attempts": 1}
+{"ts": 1796407818.024204, "event": "node_started", "node": "bilingual_formatter", "kind": "skill", "executor": "builtin:format-bilingual"}
+{"ts": 1796407818.025075, "event": "node_completed", "node": "bilingual_formatter", "attempts": 1}
+{"ts": 1796407818.027967, "event": "run_finished", "status": "completed", "elapsed_s": 0.0114}

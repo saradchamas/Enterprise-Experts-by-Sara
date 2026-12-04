@@ -1,0 +1,18 @@
+flowchart LR
+  in_src[/"input src"/]
+  review_summarizer["review-summarizer · deterministic"]
+  issue_classifier["issue-classifier · deterministic"]
+  code_analyzer["code-analyzer · deterministic"]
+  test_runner["test-runner · deterministic"]
+  code_fixer["code-fixer · deterministic"]
+  approve_test_runner{{"approval for test_runner"}}
+  approve_code_fixer{{"approval for code_fixer"}}
+  in_src -->|code.source| code_analyzer
+  code_analyzer -->|code.findings| issue_classifier
+  issue_classifier -->|code.issues.classified| review_summarizer
+  in_src -->|code.source| code_fixer
+  issue_classifier -->|code.issues.classified| code_fixer
+  code_fixer -->|code.patched| test_runner
+  test_runner -->|test.report| review_summarizer
+  approve_test_runner ==> test_runner
+  approve_code_fixer ==> code_fixer
