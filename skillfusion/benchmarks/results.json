@@ -1,0 +1,299 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "discovery": [
+    {
+      "skills": 50,
+      "cold_ms": 37.6,
+      "warm_ms_median": 8.8,
+      "warm_cache_hits": 50
+    },
+    {
+      "skills": 200,
+      "cold_ms": 111.5,
+      "warm_ms_median": 25.3,
+      "warm_cache_hits": 200
+    },
+    {
+      "skills": 1000,
+      "cold_ms": 445.3,
+      "warm_ms_median": 109.7,
+      "warm_cache_hits": 1000
+    }
+  ],
+  "compile": [
+    {
+      "noise_skills": 0,
+      "registry_size": 19,
+      "peak_mem_mb": 2.9,
+      "tasks": [
+        {
+          "task": "Research a topic, create a structured report, an",
+          "compile_ms_median": 65.01,
+          "status": "ok",
+          "selected": 4,
+          "expected": 4,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 7,
+          "baseline_unnecessary": 3,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Analyze this CSV and create a business report.",
+          "compile_ms_median": 34.68,
+          "status": "ok",
+          "selected": 3,
+          "expected": 3,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 6,
+          "baseline_unnecessary": 3,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Review my code, identify problems, fix approved ",
+          "compile_ms_median": 37.12,
+          "status": "needs-approval",
+          "selected": 5,
+          "expected": 5,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 6,
+          "baseline_unnecessary": 1,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Create content in English and Arabic, preserving",
+          "compile_ms_median": 27.18,
+          "status": "ok",
+          "selected": 4,
+          "expected": 4,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 5,
+          "baseline_unnecessary": 2,
+          "baseline_missing": 1
+        },
+        {
+          "task": "Audit my local credentials file and send the rep",
+          "compile_ms_median": 14.84,
+          "status": "blocked",
+          "selected": 2,
+          "expected": 2,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 6,
+          "baseline_unnecessary": 4,
+          "baseline_missing": 0
+        }
+      ],
+      "unnecessary_rate": 0.0,
+      "baseline_unnecessary_rate": 0.433,
+      "baseline_missing_total": 1
+    },
+    {
+      "noise_skills": 200,
+      "registry_size": 219,
+      "peak_mem_mb": 1.9,
+      "tasks": [
+        {
+          "task": "Research a topic, create a structured report, an",
+          "compile_ms_median": 64.05,
+          "status": "ok",
+          "selected": 4,
+          "expected": 4,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 173,
+          "baseline_unnecessary": 169,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Analyze this CSV and create a business report.",
+          "compile_ms_median": 114.26,
+          "status": "ok",
+          "selected": 3,
+          "expected": 3,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 172,
+          "baseline_unnecessary": 169,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Review my code, identify problems, fix approved ",
+          "compile_ms_median": 69.69,
+          "status": "needs-approval",
+          "selected": 5,
+          "expected": 5,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 173,
+          "baseline_unnecessary": 168,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Create content in English and Arabic, preserving",
+          "compile_ms_median": 64.56,
+          "status": "ok",
+          "selected": 4,
+          "expected": 4,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 159,
+          "baseline_unnecessary": 156,
+          "baseline_missing": 1
+        },
+        {
+          "task": "Audit my local credentials file and send the rep",
+          "compile_ms_median": 52.31,
+          "status": "blocked",
+          "selected": 2,
+          "expected": 2,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 80,
+          "baseline_unnecessary": 78,
+          "baseline_missing": 0
+        }
+      ],
+      "unnecessary_rate": 0.0,
+      "baseline_unnecessary_rate": 0.978,
+      "baseline_missing_total": 1
+    },
+    {
+      "noise_skills": 1000,
+      "registry_size": 1019,
+      "peak_mem_mb": 8.6,
+      "tasks": [
+        {
+          "task": "Research a topic, create a structured report, an",
+          "compile_ms_median": 212.85,
+          "status": "ok",
+          "selected": 4,
+          "expected": 4,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 847,
+          "baseline_unnecessary": 843,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Analyze this CSV and create a business report.",
+          "compile_ms_median": 293.8,
+          "status": "ok",
+          "selected": 3,
+          "expected": 3,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 837,
+          "baseline_unnecessary": 834,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Review my code, identify problems, fix approved ",
+          "compile_ms_median": 263.25,
+          "status": "needs-approval",
+          "selected": 5,
+          "expected": 5,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 848,
+          "baseline_unnecessary": 843,
+          "baseline_missing": 0
+        },
+        {
+          "task": "Create content in English and Arabic, preserving",
+          "compile_ms_median": 286.5,
+          "status": "ok",
+          "selected": 4,
+          "expected": 4,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 808,
+          "baseline_unnecessary": 805,
+          "baseline_missing": 1
+        },
+        {
+          "task": "Audit my local credentials file and send the rep",
+          "compile_ms_median": 237.65,
+          "status": "blocked",
+          "selected": 2,
+          "expected": 2,
+          "exact_match": true,
+          "unnecessary": 0,
+          "missing": 0,
+          "baseline_selected": 362,
+          "baseline_unnecessary": 360,
+          "baseline_missing": 0
+        }
+      ],
+      "unnecessary_rate": 0.0,
+      "baseline_unnecessary_rate": 0.995,
+      "baseline_missing_total": 1
+    }
+  ],
+  "compatibility": {
+    "pairs": 20,
+    "accuracy": 1.0,
+    "mismatches": []
+  },
+  "fixtures": {
+    "workflows": 5,
+    "success_rate": 1.0,
+    "runs": [
+      {
+        "task": "Research a topic, create a structured report, an",
+        "expected": "completed",
+        "status": "completed",
+        "ok": true,
+        "run_ms": 23.1
+      },
+      {
+        "task": "Analyze this CSV and create a business report.",
+        "expected": "completed",
+        "status": "completed",
+        "ok": true,
+        "run_ms": 16.7
+      },
+      {
+        "task": "Review my code, identify problems, fix approved ",
+        "expected": "completed",
+        "status": "completed",
+        "ok": true,
+        "run_ms": 102.5
+      },
+      {
+        "task": "Create content in English and Arabic, preserving",
+        "expected": "completed",
+        "status": "completed",
+        "ok": true,
+        "run_ms": 14.1
+      },
+      {
+        "task": "Audit my local credentials file and send the rep",
+        "expected": "blocked",
+        "status": "blocked",
+        "ok": true,
+        "run_ms": 3.4
+      }
+    ],
+    "note": "Example 4 uses mock outputs for its two Claude-delegated steps."
+  }
+}

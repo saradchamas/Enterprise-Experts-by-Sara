@@ -1,0 +1,26 @@
+{
+  "title": "heat pumps and the electricity grid",
+  "slides": [
+    {
+      "title": "Summary",
+      "bullets": [
+        "This report summarises 3 validated findings from 2 sources on heat pumps and the electricity grid."
+      ]
+    },
+    {
+      "title": "Findings",
+      "bullets": [
+        "Heat pumps move heat rather than generating it, so they deliver more heat energy than the electricity they consume. [S1]",
+        "Cold-climate heat pump models keep operating at outdoor temperatures well below freezing. [S1]",
+        "Widespread heat pump adoption shifts peak electricity demand toward winter mornings. [S2]"
+      ]
+    },
+    {
+      "title": "References",
+      "bullets": [
+        "[S1] Heat pumps and residential decarbonisation (mock source) <https://example.org/heat-pumps>",
+        "[S2] Grid impacts of electrified heating (mock source) <https://example.org/grid>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "status": "ok",
+  "selected_skills": [
+    "bilingual-formatter",
+    "translation-reviewer",
+    "content-writer",
+    "translator"
+  ],
+  "explanation": [
+    "goal content.bilingual:",
+    "  - content.bilingual: skill 'bilingual-formatter' port 'document' (cost 0.15; alternatives: none)",
+    "    - bilingual-formatter.reviewed: skill 'translation-reviewer' port 'reviewed' (cost 0.14; alternatives: none)",
+    "      - translation-reviewer.source: skill 'content-writer' port 'content' (cost 0.06; alternatives: none)",
+    "        - content-writer.brief: user input 'brief'",
+    "      - translation-reviewer.translation: skill 'translator' port 'translation' (cost 0.07; alternatives: none)",
+    "        - translator.content: skill 'content-writer' port 'content' (cost 0.06; alternatives: none)",
+    "          - content-writer.brief: user input 'brief'"
+  ],
+  "parallel_levels": [
+    [
+      "in_brief"
+    ],
+    [
+      "content_writer"
+    ],
+    [
+      "translator"
+    ],
+    [
+      "translation_reviewer"
+    ],
+    [
+      "bilingual_formatter"
+    ]
+  ],
+  "compatibility": [
+    {
+      "from": "in_brief.value",
+      "to": "content_writer.brief",
+      "type": "text.plain",
+      "compatibility": "subtype",
+      "note": "input bound by name as text.brief"
+    },
+    {
+      "from": "content_writer.content",
+      "to": "translation_reviewer.source",
+      "type": "text.content",
+      "compatibility": "exact"
+    },
+    {
+      "from": "content_writer.content",
+      "to": "translator.content",
+      "type": "text.content",
+      "compatibility": "exact"
+    },
+    {
+      "from": "translator.translation",
+      "to": "translation_reviewer.translation",
+      "type": "text.translation",
+      "compatibility": "exact"
+    },
+    {
+      "from": "translation_reviewer.reviewed",
+      "to": "bilingual_formatter.reviewed",
+      "type": "translation.reviewed",
+      "compatibility": "exact"
+    }
+  ],
+  "permissions": {
+    "blocked": false,
+    "denied": false,
+    "approvals": [],
+    "labels": {
+      "in_brief": "internal",
+      "content_writer": "internal",
+      "translator": "internal",
+      "translation_reviewer": "internal",
+      "bilingual_formatter": "internal"
+    },
+    "permissions": {
+      "bilingual_formatter": [],
+      "translation_reviewer": [],
+      "content_writer": [
+        "model"
+      ],
+      "translator": [
+        "model"
+      ]
+    },
+    "diagnostics": []
+  },
+  "diagnostics": [
+    {
+      "code": "SF205",
+      "severity": "info",
+      "message": "input 'brief' (text.plain) bound by name as text.brief",
+      "location": "in_brief"
+    },
+    {
+      "code": "SF311",
+      "severity": "info",
+      "message": "step 'content_writer' is delegated to Claude (not run by the CLI runtime)",
+      "location": "content_writer"
+    },
+    {
+      "code": "SF311",
+      "severity": "info",
+      "message": "step 'translator' is delegated to Claude (not run by the CLI runtime)",
+      "location": "translator"
+    }
+  ]
+}

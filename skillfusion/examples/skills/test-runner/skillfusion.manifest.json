@@ -1,0 +1,44 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "test-runner",
+  "description": "Runs the unittest suite of a patched code tree inside the sandbox and reports results. Use to test changes.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "testing"
+  ],
+  "keywords": [
+    "test",
+    "tests",
+    "testing",
+    "results",
+    "unittest"
+  ],
+  "inputs": [
+    {
+      "name": "source",
+      "type": "code.patched"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "type": "test.report"
+    }
+  ],
+  "executor": "builtin:tests-run",
+  "permissions": [
+    "shell_exec:sandbox"
+  ],
+  "acceptance": [
+    "tests_passed"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

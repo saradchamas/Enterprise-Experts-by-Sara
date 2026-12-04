@@ -1,0 +1,203 @@
+{
+  "ir_version": "skillfusion.ir/v1",
+  "name": "content-english-arabic-preserving-original",
+  "task": "Create content in English and Arabic, preserving the original meaning.",
+  "composition": "multi-skill",
+  "nodes": [
+    {
+      "id": "in_brief",
+      "kind": "input",
+      "label": "input brief",
+      "executor": "input",
+      "inputs": {},
+      "outputs": {
+        "value": "text.plain"
+      },
+      "params": {
+        "is_path": true
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": false,
+      "retry_safe": false,
+      "value": "/home/claude/skillfusion/examples/data/brief.txt"
+    },
+    {
+      "id": "bilingual_formatter",
+      "kind": "skill",
+      "label": "bilingual-formatter",
+      "skill": "bilingual-formatter",
+      "skill_sha256": "49085baf2b19e7b577fff72d075cc46d21d11a8aca049cef18f7308b960559c5",
+      "executor": "builtin:format-bilingual",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "reviewed": "translation.reviewed"
+      },
+      "outputs": {
+        "document": "content.bilingual"
+      },
+      "required_inputs": [
+        "reviewed"
+      ],
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "translation_reviewer",
+      "kind": "skill",
+      "label": "translation-reviewer",
+      "skill": "translation-reviewer",
+      "skill_sha256": "03ef76c1116d411cba07858880efeff0f5a64086d433f114f59fadbd0e10507c",
+      "executor": "builtin:translation-review",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "source": "text.content",
+        "translation": "text.translation"
+      },
+      "outputs": {
+        "reviewed": "translation.reviewed"
+      },
+      "required_inputs": [
+        "source",
+        "translation"
+      ],
+      "params": {
+        "source_lang": "en",
+        "target_lang": "ar"
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "content_writer",
+      "kind": "skill",
+      "label": "content-writer",
+      "skill": "content-writer",
+      "skill_sha256": "0bced406c0b8966bac6a4dd8600f3b65aee02e1cab02eab3a5aa86445fdea5fc",
+      "executor": "claude",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "brief": "text.brief"
+      },
+      "outputs": {
+        "content": "text.content"
+      },
+      "required_inputs": [
+        "brief"
+      ],
+      "permissions": [
+        "model"
+      ],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    },
+    {
+      "id": "translator",
+      "kind": "skill",
+      "label": "translator",
+      "skill": "translator",
+      "skill_sha256": "02f9334195a6030c25bec06456e4bc0c91f228ae44af6854fe0fde5ebd6c3cb5",
+      "executor": "claude",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "content": "text.content"
+      },
+      "outputs": {
+        "translation": "text.translation"
+      },
+      "required_inputs": [
+        "content"
+      ],
+      "permissions": [
+        "model"
+      ],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "in_brief.value",
+      "to": "content_writer.brief",
+      "type": "text.plain",
+      "compatibility": "subtype",
+      "note": "input bound by name as text.brief"
+    },
+    {
+      "from": "content_writer.content",
+      "to": "translation_reviewer.source",
+      "type": "text.content",
+      "compatibility": "exact"
+    },
+    {
+      "from": "content_writer.content",
+      "to": "translator.content",
+      "type": "text.content",
+      "compatibility": "exact"
+    },
+    {
+      "from": "translator.translation",
+      "to": "translation_reviewer.translation",
+      "type": "text.translation",
+      "compatibility": "exact"
+    },
+    {
+      "from": "translation_reviewer.reviewed",
+      "to": "bilingual_formatter.reviewed",
+      "type": "translation.reviewed",
+      "compatibility": "exact"
+    }
+  ],
+  "outputs": {
+    "document": "bilingual_formatter.document"
+  },
+  "acceptance": [
+    "rtl_markup",
+    "unicode_nfc",
+    "outputs_exist",
+    "schemas_valid",
+    "provenance_consistent"
+  ],
+  "approvals_required": [],
+  "provenance": {
+    "compiler": "skillfusion",
+    "registry_fingerprint": "11ed26e98de6a2bb4d3049342e463858181db2035bcb137ba1a498318a621da6",
+    "policy_fingerprint": "0c8dc58a8e72feb11e8e203eedd65023fadeb8dc4e0f1797c7de435ecf1f7a43",
+    "skills": {
+      "bilingual-formatter": "49085baf2b19e7b577fff72d075cc46d21d11a8aca049cef18f7308b960559c5",
+      "translation-reviewer": "03ef76c1116d411cba07858880efeff0f5a64086d433f114f59fadbd0e10507c",
+      "content-writer": "0bced406c0b8966bac6a4dd8600f3b65aee02e1cab02eab3a5aa86445fdea5fc",
+      "translator": "02f9334195a6030c25bec06456e4bc0c91f228ae44af6854fe0fde5ebd6c3cb5"
+    }
+  }
+}

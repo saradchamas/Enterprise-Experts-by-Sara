@@ -1,0 +1,8 @@
+{
+  "name": "skillfusion",
+  "version": "0.2.0",
+  "description": "Compose installed skills into typed, permission-checked, verifiable workflows.",
+  "author": { "name": "SkillFusion contributors" },
+  "license": "MIT",
+  "keywords": ["skills", "workflow", "composition", "security"]
+}

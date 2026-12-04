@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillfusion.dev/schemas/ir.schema.json",
+  "title": "SkillFusion IR v1",
+  "type": "object",
+  "required": ["ir_version", "name", "nodes", "edges", "outputs"],
+  "additionalProperties": false,
+  "properties": {
+    "ir_version": {"const": "skillfusion.ir/v1"},
+    "name": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
+    "task": {"type": "string"},
+    "composition": {"enum": ["single-skill", "multi-skill"]},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "outputs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/portref"}},
+    "acceptance": {"type": "array", "items": {"type": "string"}},
+    "approvals_required": {"type": "array", "items": {"type": "object"}},
+    "provenance": {"type": "object"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_\\-]*$"},
+    "portref": {"type": "string", "pattern": "^[a-z][a-z0-9_\\-]*\\.[a-z][a-z0-9_]*$"},
+    "typeref": {"type": "string", "pattern": "^[a-z][a-z0-9]*([.\\-][a-z0-9]+)*(@\\d+)?$"},
+    "node": {
+      "type": "object",
+      "required": ["id", "kind", "inputs", "outputs", "permissions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["input", "skill", "adapter", "approval"]},
+        "label": {"type": "string"},
+        "skill": {"type": "string"},
+        "skill_sha256": {"type": "string"},
+        "adapter": {"type": "string"},
+        "executor": {"type": "string", "pattern": "^(claude|builtin:[a-z0-9_.\\-]+|adapter:[a-z0-9\\-]+|approval|input)$"},
+        "inputs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/typeref"}},
+        "outputs": {"type": "object", "additionalProperties": {"$ref": "#/$defs/typeref"}},
+        "required_inputs": {"type": "array", "items": {"type": "string"}},
+        "params": {"type": "object"},
+        "permissions": {"type": "array", "items": {"type": "string"}},
+        "output_sensitivity": {"enum": ["public", "internal", "confidential", "secret"]},
+        "requires_approval": {"type": "array", "items": {"type": "string"}},
+        "condition": {"type": "string"},
+        "error_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "retries": {"type": "integer", "minimum": 0, "maximum": 5},
+            "timeout_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 86400},
+            "on_failure": {"enum": ["fail"]}
+          }
+        },
+        "checkpoint": {"type": "boolean"},
+        "retry_safe": {"type": "boolean"},
+        "trust": {"enum": ["trusted", "unverified", "untrusted"]},
+        "contract": {"enum": ["explicit", "reviewed", "extracted", "inferred"]},
+        "value": {},
+        "sensitivity": {"enum": ["public", "internal", "confidential", "secret"]}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {"$ref": "#/$defs/portref"},
+        "to": {"$ref": "#/$defs/portref"},
+        "type": {"$ref": "#/$defs/typeref"},
+        "compatibility": {"enum": ["exact", "subtype", "adapter"]},
+        "lossy": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

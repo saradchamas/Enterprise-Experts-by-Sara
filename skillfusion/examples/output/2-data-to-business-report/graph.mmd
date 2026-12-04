@@ -1,0 +1,10 @@
+flowchart LR
+  in_data[/"input data"/]
+  business_report_writer["business-report-writer · deterministic"]
+  data_analyzer["data-analyzer · deterministic"]
+  data_validator["data-validator · deterministic"]
+  adapt_csv_to_records(["adapter csv-to-records"])
+  in_data -->|text.csv| adapt_csv_to_records
+  adapt_csv_to_records -->|table.records| data_validator
+  data_validator -->|table.records.validated| data_analyzer
+  data_analyzer -->|analysis.metrics| business_report_writer

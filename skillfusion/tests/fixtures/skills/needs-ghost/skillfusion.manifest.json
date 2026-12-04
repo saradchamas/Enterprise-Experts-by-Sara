@@ -1,0 +1,6 @@
+{"manifest_version": "skillfusion.capability/v1", "skill": "needs-ghost",
+ "inputs": [{"name": "document", "type": "document.markdown"}],
+ "outputs": [{"name": "pdf", "type": "application.pdf"}], "executor": "claude",
+ "requires": {"skills": ["ghost-renderer"], "optional_skills": ["nice-fonts"],
+              "commands": ["definitely-not-a-real-command-xyz"], "files": ["assets/template.tex"], "os": ["linux", "darwin", "windows"]},
+ "resources": {"disk_mb": 1}}

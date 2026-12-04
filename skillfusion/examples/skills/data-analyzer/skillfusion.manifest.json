@@ -1,0 +1,44 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "data-analyzer",
+  "description": "Computes exact statistics (count, sum, mean, min, max, group totals) over validated tabular data. Use to analyze CSV data.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "analysis",
+    "data"
+  ],
+  "keywords": [
+    "analyze",
+    "analysis",
+    "statistics",
+    "metrics",
+    "csv"
+  ],
+  "inputs": [
+    {
+      "name": "records",
+      "type": "table.records.validated"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "metrics",
+      "type": "analysis.metrics"
+    }
+  ],
+  "executor": "builtin:data-analyze",
+  "params": {
+    "group_by": "region",
+    "measure": "revenue"
+  },
+  "retry_safe": true,
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "metrics": {
+    "order_id": {
+      "count": 7,
+      "sum": "7028",
+      "min": "1001",
+      "max": "1007",
+      "mean": "1004.00"
+    },
+    "units": {
+      "count": 7,
+      "sum": "70",
+      "min": "3",
+      "max": "20",
+      "mean": "10.00"
+    },
+    "revenue": {
+      "count": 7,
+      "sum": "8581.44",
+      "min": "674.91",
+      "max": "2401.00",
+      "mean": "1225.92"
+    }
+  },
+  "groups": {
+    "by": "region",
+    "measure": "revenue",
+    "totals": {
+      "East": "3600.96",
+      "North": "3015.38",
+      "South": "1965.10"
+    }
+  },
+  "row_count": 7
+}

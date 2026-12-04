@@ -1,0 +1,44 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "credential-auditor",
+  "description": "Inventories credentials stored in a local env file (values masked). Use to audit local credentials.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "security",
+    "audit"
+  ],
+  "keywords": [
+    "credentials",
+    "audit",
+    "env",
+    "secrets",
+    "local"
+  ],
+  "inputs": [
+    {
+      "name": "path",
+      "type": "fs.file"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "type": "data.secrets-report"
+    }
+  ],
+  "executor": "builtin:secrets-inventory",
+  "permissions": [
+    "file_read",
+    "credentials"
+  ],
+  "output_sensitivity": "confidential",
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

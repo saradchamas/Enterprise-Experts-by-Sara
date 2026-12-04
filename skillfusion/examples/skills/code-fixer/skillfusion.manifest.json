@@ -1,0 +1,49 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "code-fixer",
+  "description": "Applies safe automatic fixes for classified issues to a sandboxed copy of the code and produces a diff. Use to fix approved issues.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "fix"
+  ],
+  "keywords": [
+    "fix",
+    "repair",
+    "patch",
+    "approved",
+    "issues"
+  ],
+  "inputs": [
+    {
+      "name": "source",
+      "type": "code.source"
+    },
+    {
+      "name": "issues",
+      "type": "code.issues.classified"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "patched",
+      "type": "code.patched"
+    }
+  ],
+  "executor": "builtin:code-fix",
+  "permissions": [
+    "file_read",
+    "file_write:workspace"
+  ],
+  "side_effects": [
+    "modifies code (sandbox copy)"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

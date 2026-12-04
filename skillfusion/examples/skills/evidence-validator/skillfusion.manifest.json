@@ -1,0 +1,39 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "evidence-validator",
+  "description": "Validates research findings: every claim must cite a known source. Use after research and before writing documents.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "validation",
+    "research"
+  ],
+  "keywords": [
+    "validate",
+    "evidence",
+    "citations",
+    "verify"
+  ],
+  "inputs": [
+    {
+      "name": "findings",
+      "type": "research.findings"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "validated",
+      "type": "research.findings.validated"
+    }
+  ],
+  "executor": "builtin:evidence-validate",
+  "retry_safe": true,
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

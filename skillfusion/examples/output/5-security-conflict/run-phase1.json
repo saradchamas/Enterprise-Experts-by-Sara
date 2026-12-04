@@ -1,0 +1,69 @@
+{
+  "run_id": "20261204-201018-825866",
+  "run_dir": "/home/claude/skillfusion/examples/output/5-security-conflict/runs/20261204-201018-825866",
+  "status": "blocked",
+  "nodes": {
+    "in_secrets": {
+      "status": "blocked",
+      "attempts": 0,
+      "started": null,
+      "ended": null,
+      "error": null,
+      "outputs": {},
+      "events": [],
+      "mode": "",
+      "cache_key": null
+    },
+    "webhook_notifier": {
+      "status": "blocked",
+      "attempts": 0,
+      "started": null,
+      "ended": null,
+      "error": null,
+      "outputs": {},
+      "events": [],
+      "mode": "",
+      "cache_key": null
+    },
+    "credential_auditor": {
+      "status": "blocked",
+      "attempts": 0,
+      "started": null,
+      "ended": null,
+      "error": null,
+      "outputs": {},
+      "events": [],
+      "mode": "",
+      "cache_key": null
+    },
+    "approve_webhook_notifier": {
+      "status": "blocked",
+      "attempts": 0,
+      "started": null,
+      "ended": null,
+      "error": null,
+      "outputs": {},
+      "events": [],
+      "mode": "",
+      "cache_key": null
+    },
+    "approve_credential_auditor": {
+      "status": "blocked",
+      "attempts": 0,
+      "started": null,
+      "ended": null,
+      "error": null,
+      "outputs": {},
+      "events": [],
+      "mode": "",
+      "cache_key": null
+    }
+  },
+  "outputs": {},
+  "handoff": [],
+  "validation": null,
+  "errors": [
+    "SF412: unsafe information flow blocked: confidential data originating at 'credential_auditor' would leave the session via ['network'] at 'webhook_notifier'"
+  ],
+  "elapsed_s": 0.0023
+}

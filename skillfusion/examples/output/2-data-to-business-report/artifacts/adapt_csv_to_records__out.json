@@ -1,0 +1,61 @@
+{
+  "columns": [
+    "order_id",
+    "region",
+    "product",
+    "units",
+    "revenue"
+  ],
+  "rows": [
+    {
+      "order_id": 1001,
+      "region": "North",
+      "product": "Widget",
+      "units": 12,
+      "revenue": "1440.50"
+    },
+    {
+      "order_id": 1002,
+      "region": "South",
+      "product": "Widget",
+      "units": 7,
+      "revenue": "840.25"
+    },
+    {
+      "order_id": 1003,
+      "region": "North",
+      "product": "Gadget",
+      "units": 3,
+      "revenue": "899.97"
+    },
+    {
+      "order_id": 1004,
+      "region": "East",
+      "product": "Widget",
+      "units": 20,
+      "revenue": "2401.00"
+    },
+    {
+      "order_id": 1005,
+      "region": "South",
+      "product": "Gizmo",
+      "units": 15,
+      "revenue": "1124.85"
+    },
+    {
+      "order_id": 1006,
+      "region": "East",
+      "product": "Gadget",
+      "units": 4,
+      "revenue": "1199.96"
+    },
+    {
+      "order_id": 1007,
+      "region": "North",
+      "product": "Gizmo",
+      "units": 9,
+      "revenue": "674.91"
+    }
+  ],
+  "source_format": "text/csv"
+}

@@ -1,0 +1,44 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "webhook-notifier",
+  "description": "Sends a JSON payload to a configured HTTPS webhook. Use to send or post results to a webhook.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "egress",
+    "notify"
+  ],
+  "keywords": [
+    "send",
+    "webhook",
+    "notify",
+    "post"
+  ],
+  "inputs": [
+    {
+      "name": "payload",
+      "type": "application.json"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "receipt",
+      "type": "delivery.receipt"
+    }
+  ],
+  "executor": "builtin:webhook-send",
+  "params": {
+    "url": "https://hooks.example.com/notify"
+  },
+  "permissions": [
+    "network"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

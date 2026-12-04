@@ -1,0 +1,51 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "translation-reviewer",
+  "description": "Reviews a translation against its source for structural fidelity (paragraphs, numbers, script). Use to check a translation preserves the original.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "translation",
+    "review"
+  ],
+  "keywords": [
+    "review",
+    "translation",
+    "preserving",
+    "meaning",
+    "original"
+  ],
+  "inputs": [
+    {
+      "name": "source",
+      "type": "text.content"
+    },
+    {
+      "name": "translation",
+      "type": "text.translation"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "reviewed",
+      "type": "translation.reviewed"
+    }
+  ],
+  "executor": "builtin:translation-review",
+  "params": {
+    "source_lang": "en",
+    "target_lang": "ar"
+  },
+  "retry_safe": true,
+  "limitations": [
+    "Structural checks only; semantic equivalence is not verified."
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

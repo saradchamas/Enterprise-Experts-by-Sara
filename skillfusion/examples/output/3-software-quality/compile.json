@@ -1,0 +1,171 @@
+{
+  "status": "needs-approval",
+  "selected_skills": [
+    "review-summarizer",
+    "issue-classifier",
+    "code-analyzer",
+    "test-runner",
+    "code-fixer"
+  ],
+  "explanation": [
+    "goal code.review.summary:",
+    "  - code.review.summary: skill 'review-summarizer' port 'summary' (cost 0.07; alternatives: none)",
+    "    - review-summarizer.issues: skill 'issue-classifier' port 'classified' (cost 0.02; alternatives: none)",
+    "      - issue-classifier.findings: skill 'code-analyzer' port 'findings' (cost 0.01; alternatives: issue-classifier (100.01))",
+    "        - code-analyzer.source: user input 'src'",
+    "    - review-summarizer.tests: skill 'test-runner' port 'report' (cost 0.04; alternatives: none)",
+    "      - test-runner.source: skill 'code-fixer' port 'patched' (cost 0.03; alternatives: none)",
+    "        - code-fixer.source: user input 'src'",
+    "        - code-fixer.issues: skill 'issue-classifier' port 'classified' (cost 0.02; alternatives: none)",
+    "          - issue-classifier.findings: skill 'code-analyzer' port 'findings' (cost 0.01; alternatives: issue-classifier (100.01))",
+    "            - code-analyzer.source: user input 'src'"
+  ],
+  "parallel_levels": [
+    [
+      "approve_code_fixer",
+      "approve_test_runner",
+      "in_src"
+    ],
+    [
+      "code_analyzer"
+    ],
+    [
+      "issue_classifier"
+    ],
+    [
+      "code_fixer"
+    ],
+    [
+      "test_runner"
+    ],
+    [
+      "review_summarizer"
+    ]
+  ],
+  "compatibility": [
+    {
+      "from": "in_src.value",
+      "to": "code_analyzer.source",
+      "type": "code.source",
+      "compatibility": "exact"
+    },
+    {
+      "from": "code_analyzer.findings",
+      "to": "issue_classifier.findings",
+      "type": "code.findings",
+      "compatibility": "exact"
+    },
+    {
+      "from": "issue_classifier.classified",
+      "to": "review_summarizer.issues",
+      "type": "code.issues.classified",
+      "compatibility": "exact"
+    },
+    {
+      "from": "in_src.value",
+      "to": "code_fixer.source",
+      "type": "code.source",
+      "compatibility": "exact"
+    },
+    {
+      "from": "issue_classifier.classified",
+      "to": "code_fixer.issues",
+      "type": "code.issues.classified",
+      "compatibility": "exact"
+    },
+    {
+      "from": "code_fixer.patched",
+      "to": "test_runner.source",
+      "type": "code.patched",
+      "compatibility": "exact"
+    },
+    {
+      "from": "test_runner.report",
+      "to": "review_summarizer.tests",
+      "type": "test.report",
+      "compatibility": "exact"
+    }
+  ],
+  "permissions": {
+    "blocked": false,
+    "denied": false,
+    "approvals": [
+      {
+        "token": "approve:test_runner",
+        "kind": "node",
+        "node": "test_runner",
+        "reasons": [
+          "permission 'shell_exec:sandbox' requires approval"
+        ],
+        "satisfied": false,
+        "approvable": true
+      },
+      {
+        "token": "approve:code_fixer",
+        "kind": "node",
+        "node": "code_fixer",
+        "reasons": [
+          "permission 'file_write:workspace' requires approval"
+        ],
+        "satisfied": false,
+        "approvable": true
+      }
+    ],
+    "labels": {
+      "in_src": "internal",
+      "code_analyzer": "internal",
+      "issue_classifier": "internal",
+      "code_fixer": "internal",
+      "test_runner": "internal",
+      "review_summarizer": "internal"
+    },
+    "permissions": {
+      "review_summarizer": [
+        "file_read:sandbox"
+      ],
+      "issue_classifier": [],
+      "code_analyzer": [
+        "file_read"
+      ],
+      "test_runner": [
+        "shell_exec:sandbox"
+      ],
+      "code_fixer": [
+        "file_read",
+        "file_write:workspace"
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "SF404",
+        "severity": "warning",
+        "message": "approval required: permission 'shell_exec:sandbox' requires approval",
+        "location": "test_runner",
+        "hint": "pass --approve approve:test_runner"
+      },
+      {
+        "code": "SF404",
+        "severity": "warning",
+        "message": "approval required: permission 'file_write:workspace' requires approval",
+        "location": "code_fixer",
+        "hint": "pass --approve approve:code_fixer"
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "SF404",
+      "severity": "warning",
+      "message": "approval required: permission 'shell_exec:sandbox' requires approval",
+      "location": "test_runner",
+      "hint": "pass --approve approve:test_runner"
+    },
+    {
+      "code": "SF404",
+      "severity": "warning",
+      "message": "approval required: permission 'file_write:workspace' requires approval",
+      "location": "code_fixer",
+      "hint": "pass --approve approve:code_fixer"
+    }
+  ]
+}

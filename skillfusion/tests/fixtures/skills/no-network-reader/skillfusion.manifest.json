@@ -1,0 +1,4 @@
+{"manifest_version": "skillfusion.capability/v1", "skill": "no-network-reader",
+ "inputs": [{"name": "path", "type": "fs.file"}],
+ "outputs": [{"name": "report", "type": "data.secrets-report"}], "executor": "builtin:secrets-inventory",
+ "permissions": ["file_read", "credentials"], "conflicts_with": ["network", "external_api"]}

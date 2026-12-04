@@ -1,0 +1,42 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "code-analyzer",
+  "description": "Statically analyzes Python source code and reports problems (bare except, None comparisons, mutable defaults, debug prints). Use to review code.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "code-review"
+  ],
+  "keywords": [
+    "code",
+    "review",
+    "analyze",
+    "problems",
+    "lint"
+  ],
+  "inputs": [
+    {
+      "name": "source",
+      "type": "code.source"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "findings",
+      "type": "code.findings"
+    }
+  ],
+  "executor": "builtin:code-analyze",
+  "permissions": [
+    "file_read"
+  ],
+  "retry_safe": true,
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

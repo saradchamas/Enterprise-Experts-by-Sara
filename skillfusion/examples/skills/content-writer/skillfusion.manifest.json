@@ -1,0 +1,42 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "content-writer",
+  "description": "Writes original English content from a short brief. Use when the user asks to create content.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "writing",
+    "content"
+  ],
+  "keywords": [
+    "content",
+    "write",
+    "english",
+    "create",
+    "brief"
+  ],
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "text.brief"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "content",
+      "type": "text.content"
+    }
+  ],
+  "executor": "claude",
+  "permissions": [
+    "model"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

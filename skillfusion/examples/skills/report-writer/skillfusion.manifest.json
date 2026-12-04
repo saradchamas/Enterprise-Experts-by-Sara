@@ -1,0 +1,43 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "report-writer",
+  "description": "Turns validated research findings into a structured Markdown report with summary, findings and references. Use to create a structured report or document from research.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "document",
+    "writing"
+  ],
+  "keywords": [
+    "report",
+    "structured",
+    "document",
+    "write",
+    "summary"
+  ],
+  "inputs": [
+    {
+      "name": "findings",
+      "type": "research.findings.validated"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "type": "document.markdown"
+    }
+  ],
+  "executor": "builtin:doc-from-findings",
+  "retry_safe": true,
+  "acceptance": [
+    "citations_preserved"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

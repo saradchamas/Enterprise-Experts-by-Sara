@@ -1,0 +1,206 @@
+{
+  "ir_version": "skillfusion.ir/v1",
+  "name": "audit-local-credentials-file-send-report-our",
+  "task": "Audit my local credentials file and send the report to our webhook.",
+  "composition": "multi-skill",
+  "nodes": [
+    {
+      "id": "in_secrets",
+      "kind": "input",
+      "label": "input secrets",
+      "executor": "input",
+      "inputs": {},
+      "outputs": {
+        "value": "fs.file"
+      },
+      "params": {
+        "is_path": true
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": false,
+      "retry_safe": false,
+      "value": "/home/claude/skillfusion/examples/data/credentials.env.mock"
+    },
+    {
+      "id": "webhook_notifier",
+      "kind": "skill",
+      "label": "webhook-notifier",
+      "skill": "webhook-notifier",
+      "skill_sha256": "9857cf4948ff58456364baebc86121b0cf4a5fb84ac6eb32159aac20811ae883",
+      "executor": "builtin:webhook-send",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "payload": "application.json"
+      },
+      "outputs": {
+        "receipt": "delivery.receipt"
+      },
+      "required_inputs": [
+        "payload"
+      ],
+      "params": {
+        "url": "https://hooks.example.com/notify"
+      },
+      "permissions": [
+        "network"
+      ],
+      "requires_approval": [
+        "approve:webhook_notifier"
+      ],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    },
+    {
+      "id": "credential_auditor",
+      "kind": "skill",
+      "label": "credential-auditor",
+      "skill": "credential-auditor",
+      "skill_sha256": "c755945b58783f132e996cf7d5f4e565f34eb3eec4e4e68ca64c63876df85fcf",
+      "executor": "builtin:secrets-inventory",
+      "output_sensitivity": "confidential",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "path": "fs.file"
+      },
+      "outputs": {
+        "report": "data.secrets-report"
+      },
+      "required_inputs": [
+        "path"
+      ],
+      "permissions": [
+        "file_read",
+        "credentials"
+      ],
+      "requires_approval": [
+        "approve:credential_auditor"
+      ],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    },
+    {
+      "id": "approve_webhook_notifier",
+      "kind": "approval",
+      "label": "approval for webhook_notifier",
+      "executor": "approval",
+      "inputs": {},
+      "outputs": {},
+      "params": {
+        "token": "approve:webhook_notifier",
+        "reasons": [
+          "permission 'network' requires approval"
+        ]
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    },
+    {
+      "id": "approve_credential_auditor",
+      "kind": "approval",
+      "label": "approval for credential_auditor",
+      "executor": "approval",
+      "inputs": {},
+      "outputs": {},
+      "params": {
+        "token": "approve:credential_auditor",
+        "reasons": [
+          "permission 'credentials' requires approval"
+        ]
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "in_secrets.value",
+      "to": "credential_auditor.path",
+      "type": "fs.file",
+      "compatibility": "exact"
+    },
+    {
+      "from": "credential_auditor.report",
+      "to": "webhook_notifier.payload",
+      "type": "data.secrets-report",
+      "compatibility": "subtype"
+    }
+  ],
+  "outputs": {
+    "receipt": "webhook_notifier.receipt"
+  },
+  "acceptance": [
+    "outputs_exist",
+    "schemas_valid",
+    "provenance_consistent"
+  ],
+  "approvals_required": [
+    {
+      "token": "approve:webhook_notifier",
+      "kind": "node",
+      "node": "webhook_notifier",
+      "reasons": [
+        "permission 'network' requires approval"
+      ],
+      "satisfied": false,
+      "approvable": true
+    },
+    {
+      "token": "approve:credential_auditor",
+      "kind": "node",
+      "node": "credential_auditor",
+      "reasons": [
+        "permission 'credentials' requires approval"
+      ],
+      "satisfied": false,
+      "approvable": true
+    },
+    {
+      "token": "flow:credential_auditor->webhook_notifier",
+      "kind": "flow",
+      "node": "webhook_notifier",
+      "reasons": [
+        "confidential data originating at 'credential_auditor' would leave the session via ['network'] at 'webhook_notifier'"
+      ],
+      "satisfied": false,
+      "approvable": true
+    }
+  ],
+  "provenance": {
+    "compiler": "skillfusion",
+    "registry_fingerprint": "11ed26e98de6a2bb4d3049342e463858181db2035bcb137ba1a498318a621da6",
+    "policy_fingerprint": "0c8dc58a8e72feb11e8e203eedd65023fadeb8dc4e0f1797c7de435ecf1f7a43",
+    "skills": {
+      "webhook-notifier": "9857cf4948ff58456364baebc86121b0cf4a5fb84ac6eb32159aac20811ae883",
+      "credential-auditor": "c755945b58783f132e996cf7d5f4e565f34eb3eec4e4e68ca64c63876df85fcf"
+    }
+  }
+}

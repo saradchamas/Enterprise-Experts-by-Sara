@@ -1,0 +1,42 @@
+{
+  "manifest_version": "skillfusion.capability/v1",
+  "skill": "business-report-writer",
+  "description": "Writes a business report from computed metrics, quoting every value exactly. Use to create a business report from data analysis.",
+  "version": "1.0.0",
+  "contract_version": "1.0.0",
+  "tasks": [
+    "document",
+    "business"
+  ],
+  "keywords": [
+    "business",
+    "report",
+    "metrics",
+    "analysis"
+  ],
+  "inputs": [
+    {
+      "name": "metrics",
+      "type": "analysis.metrics"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "type": "document.markdown"
+    }
+  ],
+  "executor": "builtin:report-business",
+  "retry_safe": true,
+  "acceptance": [
+    "values_preserved"
+  ],
+  "provenance": {
+    "method": "reviewed",
+    "confidence": 1.0,
+    "verified": true,
+    "evidence": [
+      "hand-written example contract"
+    ]
+  }
+}

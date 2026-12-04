@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "selected_skills": [
+    "business-report-writer",
+    "data-analyzer",
+    "data-validator"
+  ],
+  "explanation": [
+    "goal document.markdown:",
+    "  - document.markdown: skill 'business-report-writer' port 'report' (cost 0.33; alternatives: none)",
+    "    - business-report-writer.metrics: skill 'data-analyzer' port 'metrics' (cost 0.32; alternatives: none)",
+    "      - data-analyzer.records: skill 'data-validator' port 'validated' (cost 0.31; alternatives: none)",
+    "        - data-validator.records: user input 'data' via ['csv-to-records']"
+  ],
+  "parallel_levels": [
+    [
+      "in_data"
+    ],
+    [
+      "adapt_csv_to_records"
+    ],
+    [
+      "data_validator"
+    ],
+    [
+      "data_analyzer"
+    ],
+    [
+      "business_report_writer"
+    ]
+  ],
+  "compatibility": [
+    {
+      "from": "in_data.value",
+      "to": "adapt_csv_to_records.in",
+      "type": "text.csv",
+      "compatibility": "exact"
+    },
+    {
+      "from": "adapt_csv_to_records.out",
+      "to": "data_validator.records",
+      "type": "table.records",
+      "compatibility": "adapter"
+    },
+    {
+      "from": "data_validator.validated",
+      "to": "data_analyzer.records",
+      "type": "table.records.validated",
+      "compatibility": "exact"
+    },
+    {
+      "from": "data_analyzer.metrics",
+      "to": "business_report_writer.metrics",
+      "type": "analysis.metrics",
+      "compatibility": "exact"
+    }
+  ],
+  "permissions": {
+    "blocked": false,
+    "denied": false,
+    "approvals": [],
+    "labels": {
+      "in_data": "internal",
+      "adapt_csv_to_records": "internal",
+      "data_validator": "internal",
+      "data_analyzer": "internal",
+      "business_report_writer": "internal"
+    },
+    "permissions": {
+      "business_report_writer": [],
+      "data_analyzer": [],
+      "data_validator": [],
+      "adapt_csv_to_records": []
+    },
+    "diagnostics": []
+  },
+  "diagnostics": []
+}

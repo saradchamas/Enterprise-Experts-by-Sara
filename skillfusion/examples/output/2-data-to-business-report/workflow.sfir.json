@@ -1,0 +1,193 @@
+{
+  "ir_version": "skillfusion.ir/v1",
+  "name": "analyze-csv-business-report",
+  "task": "Analyze this CSV and create a business report.",
+  "composition": "multi-skill",
+  "nodes": [
+    {
+      "id": "in_data",
+      "kind": "input",
+      "label": "input data",
+      "executor": "input",
+      "inputs": {},
+      "outputs": {
+        "value": "text.csv"
+      },
+      "params": {
+        "is_path": true
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": false,
+      "retry_safe": false,
+      "value": "/home/claude/skillfusion/examples/data/sales.csv"
+    },
+    {
+      "id": "business_report_writer",
+      "kind": "skill",
+      "label": "business-report-writer",
+      "skill": "business-report-writer",
+      "skill_sha256": "2df142712f38a5ec837a458fb6fd2159f53b05038585f19b52878b321176e5eb",
+      "executor": "builtin:report-business",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "metrics": "analysis.metrics"
+      },
+      "outputs": {
+        "report": "document.markdown"
+      },
+      "required_inputs": [
+        "metrics"
+      ],
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "data_analyzer",
+      "kind": "skill",
+      "label": "data-analyzer",
+      "skill": "data-analyzer",
+      "skill_sha256": "cd8fd679c28a3d5aeb8fb3266843ba94f82ef63736ef6b55931f9ebd3301381e",
+      "executor": "builtin:data-analyze",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "records": "table.records.validated"
+      },
+      "outputs": {
+        "metrics": "analysis.metrics"
+      },
+      "required_inputs": [
+        "records"
+      ],
+      "params": {
+        "group_by": "region",
+        "measure": "revenue"
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "data_validator",
+      "kind": "skill",
+      "label": "data-validator",
+      "skill": "data-validator",
+      "skill_sha256": "949af4510af191360589e30558a7411e73584a062fa109c2ecd3334b5b455fe9",
+      "executor": "builtin:data-validate",
+      "trust": "trusted",
+      "contract": "reviewed",
+      "inputs": {
+        "records": "table.records"
+      },
+      "outputs": {
+        "validated": "table.records.validated"
+      },
+      "required_inputs": [
+        "records"
+      ],
+      "permissions": [],
+      "error_policy": {
+        "retries": 1,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    },
+    {
+      "id": "adapt_csv_to_records",
+      "kind": "adapter",
+      "label": "adapter csv-to-records",
+      "adapter": "csv-to-records",
+      "executor": "adapter:csv-to-records",
+      "inputs": {
+        "in": "text.csv"
+      },
+      "outputs": {
+        "out": "table.records"
+      },
+      "required_inputs": [
+        "in"
+      ],
+      "params": {
+        "lossy": false,
+        "preserves": [
+          "all columns",
+          "all rows",
+          "exact numeric text"
+        ]
+      },
+      "permissions": [],
+      "error_policy": {
+        "retries": 0,
+        "timeout_s": 300.0,
+        "on_failure": "fail"
+      },
+      "checkpoint": true,
+      "retry_safe": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "in_data.value",
+      "to": "adapt_csv_to_records.in",
+      "type": "text.csv",
+      "compatibility": "exact"
+    },
+    {
+      "from": "adapt_csv_to_records.out",
+      "to": "data_validator.records",
+      "type": "table.records",
+      "compatibility": "adapter"
+    },
+    {
+      "from": "data_validator.validated",
+      "to": "data_analyzer.records",
+      "type": "table.records.validated",
+      "compatibility": "exact"
+    },
+    {
+      "from": "data_analyzer.metrics",
+      "to": "business_report_writer.metrics",
+      "type": "analysis.metrics",
+      "compatibility": "exact"
+    }
+  ],
+  "outputs": {
+    "report": "business_report_writer.report"
+  },
+  "acceptance": [
+    "values_preserved",
+    "outputs_exist",
+    "schemas_valid",
+    "provenance_consistent"
+  ],
+  "approvals_required": [],
+  "provenance": {
+    "compiler": "skillfusion",
+    "registry_fingerprint": "11ed26e98de6a2bb4d3049342e463858181db2035bcb137ba1a498318a621da6",
+    "policy_fingerprint": "0c8dc58a8e72feb11e8e203eedd65023fadeb8dc4e0f1797c7de435ecf1f7a43",
+    "skills": {
+      "business-report-writer": "2df142712f38a5ec837a458fb6fd2159f53b05038585f19b52878b321176e5eb",
+      "data-analyzer": "cd8fd679c28a3d5aeb8fb3266843ba94f82ef63736ef6b55931f9ebd3301381e",
+      "data-validator": "949af4510af191360589e30558a7411e73584a062fa109c2ecd3334b5b455fe9"
+    }
+  }
+}
