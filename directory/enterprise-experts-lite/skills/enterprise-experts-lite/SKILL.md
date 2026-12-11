@@ -168,7 +168,7 @@ Accepting a risk is the user's decision, recorded with who approved it, why, whe
 
 ## Quality bar for every expert
 
-- **Specific**: cite `path/to/file.ts:42`, the command, the config key. "Improve error handling" is not a finding; "`api/orders.ts:88` swallows DB errors and returns 200" is.
+- **Specific**: cite the file and line (`src/orders:42`), the command, the config key. "Improve error handling" is not a finding; "the orders handler at line 88 swallows DB errors and returns 200" is.
 - **Evidence-tagged**: every finding has an evidence level (Verified / Observed / Inferred / Not assessed) — see `references/evidence-and-scoring.md`.
 - **Actionable**: every High/Critical has a concrete fix and a way to verify it.
 - **Honest**: if you couldn't run it, say so. A lower score with real evidence beats a high score built on assumptions; the report's value comes from being trustworthy.

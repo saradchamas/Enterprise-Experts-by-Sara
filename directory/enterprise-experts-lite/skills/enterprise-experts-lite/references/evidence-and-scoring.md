@@ -19,7 +19,7 @@ One line per record is enough:
 
 ```
 E-014 | command | area 9 (also 2, 5) | 2026-11-20 10:42 | commit 77e550a | cwd backend | exit 0 | the project's test command | evidence/E-014-backend-tests.txt | 142 passed
-E-015 | observation | area 2 | backend/app/api/routes/login.py:23 | no attempt limit on the login route
+E-015 | observation | area 2 | backend/routes/login:23 | no attempt limit on the login route
 E-016 | inference | area 4 | from E-014 and the single-process start command: one worker handles all requests
 ```
 
@@ -72,7 +72,7 @@ Calibrate to the intake answers: the same missing control can be medium for an i
         {
           "id": "SEC-001", "severity": "critical", "status": "open",
           "title": "Payment provider secret key committed in the production settings file",
-          "location": "config/production.ini:3", "evidence": ["E-011"],
+          "location": "config/production:3", "evidence": ["E-011"],
           "recommendation": "Rotate the key, remove the file from git history, load it from a secret manager."
         }
       ]

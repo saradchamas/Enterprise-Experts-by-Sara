@@ -2,6 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0.0, minor versions may change the review file formats; each such change is listed under "Breaking".
 
+## Lite plugin 0.6.5 - 2026-12-11
+
+The policy review accepted 0.6.4's wording but still read five files as holding web addresses. Changes to the Lite edition only:
+
+- File names with an extension other than `.md`, `.json` or `.txt` are gone from the text (for example `openapi.yaml`, a `.ts` path in an example): the review reads a word, a dot and letters as a bare domain. So is the one network address used as an example.
+- The manifest has no `homepage` either: the review does not accept an address there once other text names the README.
+- The note at the top of each generated file no longer names file paths.
+- The generator and the tests refuse such names.
+
 ## Lite plugin 0.6.4 - 2026-12-11
 
 The plugin directory's policy review refused Lite 0.6.3. Its check matches words, not meaning. Changes to the Lite edition only:

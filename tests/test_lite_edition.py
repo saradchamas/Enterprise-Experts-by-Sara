@@ -50,7 +50,8 @@ class LiteEdition(unittest.TestCase):
         self.assertLessEqual(set(manifest), MANIFEST_FIELDS)
         self.assertEqual(manifest["name"], "enterprise-experts-lite")
         self.assertEqual(sorted(p.name for p in (LITE / ".claude-plugin").iterdir()), ["icon.png", "plugin.json"])
-        self.assertNotIn("repository", manifest)        # the review accepts addresses only in homepage and url
+        # The review reads an address in any field as a web address, so the manifest carries none.
+        self.assertFalse({"repository", "homepage"} & set(manifest))
 
     def test_listing_icon_is_a_square_png_of_the_accepted_size(self):
         # The directory asks for .claude-plugin/icon.png: square, 512 to 2048 px a side, under 2 MB.
@@ -69,12 +70,13 @@ class LiteEdition(unittest.TestCase):
         hits = build_lite.policy_hits(LITE)
         self.assertEqual(hits, [], "\n".join(f"{rel}:{n} {rule}: {word!r}" for rel, n, rule, word in hits))
         planted = LITE / "skills" / "enterprise-experts-lite" / "references" / "zz-planted.md"
-        planted.write_text("Run `npm audit`, read the .env file and see https://example.com\n", encoding="utf-8")
+        planted.write_text("Run `npm audit`, read the .env file and notes.yaml, and see https://example.com\n", encoding="utf-8")
         try:
             rules = {rule for rel, _, rule, _ in build_lite.policy_hits(LITE) if rel.endswith("zz-planted.md")}
         finally:
             planted.unlink()
-        self.assertEqual(rules, {"package manager or tool command", "settings or credentials file", "web address"})
+        self.assertEqual(rules, {"package manager or tool command", "settings or credentials file", "web address",
+                                 "file name or bare domain"})
 
     def test_no_other_images_or_fonts_and_no_download_or_install_text(self):
         # The only image is the listing icon the directory asks for.
