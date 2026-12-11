@@ -19,11 +19,11 @@ Each section lists: the mission, what the deliverable must contain, the checks w
 - Weaknesses and target-architecture proposal.
 
 **Checks:**
-- Layering / boundaries: does UI call the DB directly? Business logic in controllers/routes? Circular dependencies (with a dependency-graph tool the project already has, such as madge or pydeps, or `go vet` → Verified; otherwise by reading the imports → Observed).
+- Layering / boundaries: does UI call the DB directly? Business logic in controllers/routes? Circular dependencies (with a dependency-graph tool the project already has → Verified; otherwise by reading the imports → Observed).
 - Coupling: shared mutable state, god files (largest files by LOC — your discovery notes list them), duplicated logic across modules.
 - Configuration: environment-specific config separated from code? 12-factor basics.
 - Extensibility: how hard to add the next obvious feature? Name the files that would need touching.
-- Dependency health: outdated major versions, abandoned libraries (`npm outdated`, `pip list --outdated`).
+- Dependency health: outdated major versions, abandoned libraries (the stack's own listing of outdated packages).
 
 **Typical High:** business rules duplicated in frontend and backend with drift; circular module dependencies in core; single file >2,000 LOC containing most logic.
 

@@ -11,14 +11,14 @@ Keep `evidence-log.md` in the review folder. Add a record **at the moment** you 
 | Kind | What you record | Level it earns |
 |---|---|---|
 | command | The exact command, the folder it ran in, the time, the exit code, the commit, the areas it serves, and the path of the saved output: write the full output to `evidence/E-0xx-<short-name>.txt`. Mask anything that looks like a secret before saving. | **Verified**, if the output file exists and the command exercised something |
-| command that only reads files | The same, for a search or listing (`grep`, `rg`, `cat`, `ls`, `find`, `wc`, `git ls-files`, `git log` and similar) | **Observed**: it shows what the files contain, not that anything works |
+| command that only reads files | The same, for a search or listing (text search, file listing, line counts, the list of tracked files, the commit history and similar) | **Observed**: it shows what the files contain, not that anything works |
 | observation | What you read and where: `path:line`, or a URL with the date you read it | **Observed** |
 | inference | What you concluded and from what | **Inferred** |
 
 One line per record is enough:
 
 ```
-E-014 | command | area 9 (also 2, 5) | 2026-11-20 10:42 | commit 77e550a | cwd backend | exit 0 | `pytest -q` | evidence/E-014-backend-tests.txt | 142 passed
+E-014 | command | area 9 (also 2, 5) | 2026-11-20 10:42 | commit 77e550a | cwd backend | exit 0 | the project's test command | evidence/E-014-backend-tests.txt | 142 passed
 E-015 | observation | area 2 | backend/app/api/routes/login.py:23 | no attempt limit on the login route
 E-016 | inference | area 4 | from E-014 and the single-process start command: one worker handles all requests
 ```
@@ -71,8 +71,8 @@ Calibrate to the intake answers: the same missing control can be medium for an i
       "findings": [
         {
           "id": "SEC-001", "severity": "critical", "status": "open",
-          "title": "Payment provider secret key committed in .env.production",
-          "location": ".env.production:3", "evidence": ["E-011"],
+          "title": "Payment provider secret key committed in the production settings file",
+          "location": "config/production.ini:3", "evidence": ["E-011"],
           "recommendation": "Rotate the key, remove the file from git history, load it from a secret manager."
         }
       ]

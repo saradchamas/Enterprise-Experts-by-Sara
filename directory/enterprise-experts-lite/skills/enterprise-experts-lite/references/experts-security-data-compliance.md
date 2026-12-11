@@ -16,17 +16,17 @@
 - Residual risk list.
 
 **Checks (with evidence method):**
-- Committed secrets: search the tracked files for keys, tokens, private-key blocks, passwords inside connection strings and real `.env` files (Observed; confirm each hit by reading the file); also check git history if allowed (`git log -p -S 'sk_live' --all | head`). Mask values.
-- Dependency vulnerabilities: `npm audit --omit=dev`, `pip-audit`, `osv-scanner`, `govulncheck` (Verified). Report only reachable/production deps as High+.
+- Committed secrets: search the tracked files for keys, tokens, private-key blocks, passwords inside connection strings and real environment files (Observed; confirm each hit by reading the file); also search the version-control history if allowed. Mask values.
+- Dependency vulnerabilities: the dependency audit tool the stack already has (Verified). Report only reachable/production deps as High+.
 - Static analysis: a static analyser that is already set up for the project or on this machine, with the rules it already has (Verified), then triage — don't dump raw output. If none is there, say so.
-- Injection: SQL built by string concatenation, `eval`, shell exec with user input, unsafe deserialization, SSRF (user-controlled URLs fetched server-side), path traversal in file access.
+- Injection: SQL built by string concatenation, `eval`, shell exec with user input, unsafe deserialization, SSRF (user-controlled URLs requested server-side), path traversal in file access.
 - AuthN: password hashing (bcrypt/argon2, not md5/sha1), JWT secret strength and algorithm pinning, token expiry, refresh rotation, brute-force protection, MFA for admin.
 - AuthZ: object-level checks (IDOR), admin-route protection, multi-tenant isolation (tenant ID from token, not from request body).
-- Web: CORS (`*` with credentials), CSRF on cookie auth, security headers (CSP, HSTS), XSS sinks (`dangerouslySetInnerHTML`, `v-html`, `innerHTML`), cookie flags.
+- Web: CORS (any origin allowed together with cookies), CSRF on cookie auth, security headers (CSP, HSTS), XSS sinks (`dangerouslySetInnerHTML`, `v-html`, `innerHTML`), cookie flags.
 - Transport & storage: HTTPS enforced, sensitive fields encrypted, PII in logs.
 - Uploads: type/size validation, storage outside web root, scanning.
 - If the app runs locally: try the top exploit paths against it (Verified), e.g. call another user's resource ID.
-- If the `claude-security` skill/plugin is installed in this session, use it for a deeper scan and include its verified results.
+- If the `claude-security` skill/plugin is available in this session, use it for a deeper scan and include its verified results.
 
 **Typical Critical:** live secret in repo; auth bypass; SQLi; IDOR on personal/financial data; unauthenticated admin.
 

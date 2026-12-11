@@ -11,7 +11,7 @@
 ## What was checked
 | Check | Method (command / file read) | Result | Evidence |
 |---|---|---|---|
-| {e.g. Dependency vulnerabilities} | `npm audit --omit=dev` | 2 high, 0 critical | E-007 (command) |
+| {e.g. Dependency vulnerabilities} | the stack's dependency audit | 2 high, 0 critical | E-007 (command) |
 
 ## What could not be checked
 | Item | Why | What would unlock it |
@@ -30,4 +30,4 @@
 |---|---|---|---|
 
 ## Needs a human
-{Decisions, approvals, credentials, or actions only the user/team can take.}
+{Decisions, approvals, access, or actions only the user/team can take.}

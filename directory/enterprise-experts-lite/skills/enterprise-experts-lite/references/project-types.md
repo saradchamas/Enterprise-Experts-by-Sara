@@ -6,18 +6,18 @@ The expert reference sections are written with a hosted application in mind (a s
 
 If the capability matrix and your reading of the code disagree about what the project is, say so and ask the user.
 
-## A tool, library, CLI, SDK or skill (installed and run by others; nothing hosted)
+## A tool, library, CLI, SDK or skill (set up and run by others; nothing hosted)
 
 | # | Area | What to assess instead |
 |---|---|---|
-| 2 | Security | What the tool executes and writes on the user's machine; injection through its inputs (file names, config, repository content); whether its guardrails can be bypassed; integrity of what it outputs (can a result be forged?); secrets it reads or logs; supply chain (dependencies, install scripts, pinned versions). Treat the tool's own user, and the content it processes, as possible attackers. |
+| 2 | Security | What the tool executes and writes on the user's machine; injection through its inputs (file names, config, repository content); whether its guardrails can be bypassed; integrity of what it outputs (can a result be forged?); secrets it reads or logs; supply chain (dependencies, setup scripts, pinned versions). Treat the tool's own user, and the content it processes, as possible attackers. |
 | 3 | Performance | Run time and memory against input size, measured by timing at least five runs; start-up time; behaviour on a large input. |
 | 4 | Scalability | Growth with input size (10×, 100×); many invocations at once on the same files (run them in parallel and look for lost or corrupted output); limits that are hit silently. |
 | 5 | Reliability | Malformed, empty, huge and hostile input; interruption half-way (is state left consistent?); concurrent writers; clear failure instead of wrong output. Exit codes and error messages are its "health". |
 | 6 | Database | Usually not applicable. On-disk formats and schemas the tool reads or writes belong to APIs (15). |
 | 7 | Disaster Recovery | Usually not applicable: the asset is the source repository. Check that releases can be rebuilt from a tag and that nothing important exists only on one machine. |
 | 8 | Observability | The user's ability to see what happened: exit codes, error messages, a verbose or debug mode, logs. Not dashboards. |
-| 10 | DevOps | Release and distribution: version consistency across files, tags, a reproducible build of the artifact, checksums, a changelog, a tested install and upgrade path, CI on the supported platforms. |
+| 10 | DevOps | Release and distribution: version consistency across files, tags, a reproducible build of the artifact, checksums, a changelog, a tested setup and upgrade path, CI on the supported platforms. |
 | 11 | Infrastructure | Only the packaging the tool ships (a container image, a compose file): non-root user, read-only mounts, no socket or secrets, resource limits. Otherwise not applicable. |
 | 12 | Cost | The cost it imposes on its users: time, compute, tokens or paid API calls per run. |
 | 13 | UI/UX | The command-line or API experience: help text, argument names, defaults, error messages that say what to do, output that can be piped; and any report or page it generates. Do not mark not applicable just because there is no graphical interface. |

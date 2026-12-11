@@ -28,7 +28,7 @@ Pick two to four that fit. Typical families:
 |---|---|---|
 | Keep the current hosting | It meets the requirements | — |
 | Self-hosted platform on a VPS (for example Coolify, Dokku, plain Docker Compose) | A VPS already exists; cost matters; someone can operate a server | You own patching, backups, monitoring and recovery |
-| Managed application platform (for example Render, Railway, Fly.io) | Small team, little operations time; APIs, workers, cron | Cost grows with usage; platform limits |
+| Managed application platform (for example Render, Railway, Fly) | Small team, little operations time; APIs, workers, cron | Cost grows with usage; platform limits |
 | Frontend/edge platform (for example Vercel, Netlify, Cloudflare) | Next.js or static frontends; edge functions | Long-running or stateful backends need another home |
 | Cloud provider services (AWS, GCP, Azure) | Compliance, scale or specific managed services are required | Complexity and cost control |
 | GPU or serverless inference host | The project runs its own models | Cold starts, per-second pricing |

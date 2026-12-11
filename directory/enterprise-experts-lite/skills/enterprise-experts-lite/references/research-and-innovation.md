@@ -6,7 +6,7 @@ This is a workflow across existing experts, led by Technology Strategy (21) and 
 
 ## Why memory is not enough here
 
-Model line-ups, prices, library versions, MCP servers and hosting products change within months, and your own knowledge has a cutoff. A model you remember as the newest may be retired; a tool you remember may have a successor. So nothing is stated as current unless you read it on a page during this review.
+Model line-ups, prices, library versions, connectors and hosting products change within months, and your own knowledge has a cutoff. A model you remember as the newest may be retired; a tool you remember may have a successor. So nothing is stated as current unless you read it on a page during this review.
 
 If you cannot browse in this session, say so, record no sources, and give your suggestions under a heading that says they come from general knowledge with a cutoff and need checking.
 
@@ -23,13 +23,13 @@ Start from the project, not from the news:
 - **What the project runs on**: the version in use of each framework, runtime and major library against the current release and its end-of-support date.
 - **Gaps in tooling**: checks that were not assessed because no tool was there.
 - **AI in the product** (only if it has any): the models in use against what the provider now offers and has deprecated.
-- **Integrations for the team's own work**: connectors and MCP servers for systems the user already uses. Follow `companion-skills.md` for vetting.
+- **Integrations for the team's own work**: connectors for systems the user already uses. Follow `companion-skills.md` for vetting.
 
 Write the list in `21-technology-strategy.md` before searching. Six to twelve questions is typical for a full review.
 
 ## Step 2 — Search, within the privacy answer
 
-- `yes_generic_searches_only`: search for technologies and versions only. Do not put the project's name, client names, code, internal URLs or error text with identifiers into a search or a fetch.
+- `yes_generic_searches_only`: search for technologies and versions only. Do not put the project's name, client names, code, internal URLs or error text with identifiers into a search or a page request.
 - `yes_project_details_allowed`: you may also search for specific error messages and describe the use case. Secrets and personal data never go into a search.
 
 Go to the primary source first: the vendor's or maintainer's own documentation, release notes, pricing page, registry entry or repository. Blogs and comparison sites are leads to follow, not sources to cite alone. Read the page itself; a search snippet is not a read page. If a page was blocked or reached only through a summarising tool, say so.
@@ -39,7 +39,7 @@ Record each page in `research-log.md` as a source, and in the evidence log as an
 | ID | Category | Subject | Official? | Read on | URL | What the page said |
 |---|---|---|---|---|---|---|
 
-Categories: technology, model, mcp, tool, dataset, practice. "Official" means the vendor's or maintainer's own page.
+Categories: technology, model, connector, tool, dataset, practice. "Official" means the vendor's or maintainer's own page.
 
 Look for the reasons not to adopt as hard as for the reasons to: open security advisories, a licence change, a maintainer who has left, breaking changes, lock-in, cost at ten times the current usage.
 
@@ -52,7 +52,7 @@ Do not write a proposal that:
 - names no finding and no stated goal (a solution looking for a problem),
 - cites no recorded source,
 - considered no alternative (keeping things as they are counts as one),
-- is a model, MCP server, tool or dataset without at least one official source,
+- is a model, connector, tool or dataset without at least one official source,
 - rests only on sources for fast-moving facts that were read more than 90 days ago.
 
 Put such an idea under "Not supported yet" with what is missing. Removing something is a legitimate proposal, often the best one. Say plainly which areas you looked at and found nothing worth changing.
@@ -61,7 +61,7 @@ Put such an idea under "Not supported yet" with what is missing. Removing someth
 
 Present the three to five proposals with the best ratio of benefit to effort and risk, then the rest in a table. Do not start on any of them. Record each decision with the user's name and the date: approved (with the files the change may touch, also written to `approvals.md`), rejected (with their reason), or deferred (with what it is waiting for). "Not now" is deferred, not rejected.
 
-Installing a tool, adding an MCP server, creating an account, calling a paid model or sending data to a provider each need their own explicit yes.
+Adding a tool or a connector, creating an account, calling a paid model or sending data to a provider each need their own explicit yes.
 
 ## Step 5 — Build it and prove it
 
