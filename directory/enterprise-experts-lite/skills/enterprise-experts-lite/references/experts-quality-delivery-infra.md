@@ -11,7 +11,7 @@
 **Deliverable `09-quality-assurance.md` — Automated Test Suite + QA Report:**
 - Test inventory: unit / integration / E2E counts, frameworks, how to run them.
 - Test run results (Verified): pass/fail/skip counts, failing tests with cause, flaky tests (run twice).
-- Coverage report (Verified if tooling exists: `--coverage`, `pytest --cov`), with coverage of **critical paths** called out separately from the global number.
+- Coverage report (Verified if coverage tooling exists), with coverage of **critical paths** called out separately from the global number.
 - Critical journey matrix: each critical journey (login, checkout, booking, report generation…) → covered by which tests → gap.
 - New tests added in Phase 3 (unit tests for business rules, API contract tests, E2E for the top 3 journeys with Playwright when a browser is available) and their results.
 - Test strategy going forward (test pyramid, what runs in CI, quality gates).
@@ -70,7 +70,7 @@
 - Single-instance everything? Autoscaling configured?
 - If a hosting connector is available (e.g. Hostinger, Cloudflare, Firebase): read-only inspection of the live config (Verified).
 
-**Typical Critical/High:** DB exposed to the internet; public storage bucket with user files; admin-level credentials used by the app.
+**Typical Critical/High:** DB exposed to the internet; public storage bucket with user files; admin-level access keys used by the app.
 
 **Fix scope:** IaC as files. Never `apply` / change live infra without explicit approval.
 

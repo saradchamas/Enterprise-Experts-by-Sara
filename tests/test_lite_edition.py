@@ -49,17 +49,42 @@ class LiteEdition(unittest.TestCase):
         manifest = json.loads((LITE / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         self.assertLessEqual(set(manifest), MANIFEST_FIELDS)
         self.assertEqual(manifest["name"], "enterprise-experts-lite")
-        self.assertEqual(sorted(p.name for p in (LITE / ".claude-plugin").iterdir()), ["plugin.json"])
+        self.assertEqual(sorted(p.name for p in (LITE / ".claude-plugin").iterdir()), ["icon.png", "plugin.json"])
+        self.assertNotIn("repository", manifest)        # the review accepts addresses only in homepage and url
 
-    def test_no_images_or_fonts_and_no_download_or_install_text(self):
-        # The directory's automated review refused the plugin for an image it did not need and for
-        # text that reads like fetching and running code. The listing icon is kept outside the plugin.
+    def test_listing_icon_is_a_square_png_of_the_accepted_size(self):
+        # The directory asks for .claude-plugin/icon.png: square, 512 to 2048 px a side, under 2 MB.
+        data = (LITE / ".claude-plugin" / "icon.png").read_bytes()
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+        self.assertEqual(width, height)
+        self.assertTrue(512 <= width <= 2048, width)
+        self.assertLess(len(data), 2 * 1024 * 1024)
+
+    def test_no_text_the_directory_policy_review_refuses(self):
+        # The review matches words (package managers, commands and their options, settings and credentials
+        # files, web addresses, hook names, steps that start another agent), not meaning.
+        sys.path.insert(0, str(ROOT / "tools"))
+        import build_lite
+        hits = build_lite.policy_hits(LITE)
+        self.assertEqual(hits, [], "\n".join(f"{rel}:{n} {rule}: {word!r}" for rel, n, rule, word in hits))
+        planted = LITE / "skills" / "enterprise-experts-lite" / "references" / "zz-planted.md"
+        planted.write_text("Run `npm audit`, read the .env file and see https://example.com\n", encoding="utf-8")
+        try:
+            rules = {rule for rel, _, rule, _ in build_lite.policy_hits(LITE) if rel.endswith("zz-planted.md")}
+        finally:
+            planted.unlink()
+        self.assertEqual(rules, {"package manager or tool command", "settings or credentials file", "web address"})
+
+    def test_no_other_images_or_fonts_and_no_download_or_install_text(self):
+        # The only image is the listing icon the directory asks for.
         media = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg", ".ttf", ".otf", ".woff", ".woff2"}
         risky = re.compile(r"\bnpx\b|\buvx\b|\bbunx\b|pip3? install|npm (?:i|install)\b|curl |wget |git clone|"
                            r"/plugin install|https?://|[Dd]ownload")
         for path in files():
             rel = path.relative_to(LITE).as_posix()
-            self.assertNotIn(path.suffix.lower(), media, rel)
+            if rel != ".claude-plugin/icon.png":
+                self.assertNotIn(path.suffix.lower(), media, rel)
             if path.suffix == ".md":
                 hit = risky.search(path.read_text(encoding="utf-8"))
                 self.assertIsNone(hit, f"{rel}: {hit.group(0) if hit else ''}")

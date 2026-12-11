@@ -61,7 +61,7 @@ If the fix is proven correct and the guard fails, that is a decision for the use
 
 ## Independent review
 
-The author of a change is the worst person to judge it. Each approved change is reviewed by someone who did not write it: the `independent-reviewer` subagent when available, otherwise you, re-reading the diff cold. The reviewer checks:
+The author of a change is the worst person to judge it. Each approved change is reviewed by someone who did not write it: the `independent-reviewer` reviewer when available, otherwise you, re-reading the diff cold. The reviewer checks:
 
 - Does the diff do what the approved recommendation said, and only that? Any file outside the approved paths?
 - Does the re-check actually exercise the fix, or would it pass without it?

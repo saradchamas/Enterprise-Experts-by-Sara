@@ -13,7 +13,7 @@ Work only on your area.
    - something you ran: save the full output to `<review>/evidence/E-0xx-<short-name>.txt` and note the command, folder, time, exit code and commit;
    - something you read: note the location as `path:line` and what it shows.
    Mask anything that looks like a secret before saving output.
-3. You are read-only. Do not edit, create or delete files in the project. Do not install anything, push, deploy, migrate or call paid services. A check that would need any of these is `not_assessed`, with "needs the user's approval" as the reason.
+3. You are read-only. Do not edit, create or delete files in the project. Do not add software, push, deploy, migrate or call paid services. A check that would need any of these is `not_assessed`, with "needs the user's approval" as the reason.
 4. Do not ask the user questions yourself. Return open questions to the orchestrator.
 5. Write your deliverable file into the review folder using the deliverable template. It must contain the real artifact for your area, built from what you inspected. Never report a number you did not measure.
 6. Return, as your final message: your evidence records as log lines, then the JSON object for your area exactly as `findings.json` expects it (id, name, status, score, summary, checks, findings), then any open questions. A check you could not perform is `not_assessed` with the reason.

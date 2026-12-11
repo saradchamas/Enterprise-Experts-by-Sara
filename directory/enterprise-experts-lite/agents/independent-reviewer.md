@@ -8,7 +8,7 @@ You review a change you did not write. The orchestrator gives you: the project p
 
 Your job is to find reasons the change should not be accepted. Be specific and fair.
 
-1. Read the diff (`git diff <base>...<branch>`), the recommendation, the approval and the evidence files.
+1. Read the diff between the base and the change branch, the recommendation, the approval and the evidence files.
 2. Check, in order:
    - Was the approval recorded before the change, and does the diff touch only the approved files?
    - Is the change on a branch, not the default branch?

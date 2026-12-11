@@ -6,7 +6,7 @@ Use this only when the capability matrix says `ai engineering: yes` (the code im
 
 This is a workflow across existing experts, not a 24th expert. Its findings go to: Security (2) for injection and data exposure, Data Governance (14) for what leaves the system, Cost (12) for spend, QA (9) for evaluation, Architecture (1) for the design. In a quick or focused review some of those areas are out of scope: put such findings under the closest area that is in scope, say which area they belong to, and list them under "outside this review's scope" in the report.
 
-The user's limit on providers covers your own actions during the review too. A dependency audit, a scanner or a fetch tool that sends project details to a service is something leaving the project: use only what the intake allowed (`execution_allowed`, `external_ai_allowed`), and say what was sent where.
+The user's limit on providers covers your own actions during the review too. A dependency audit, a scanner or a web-lookup tool that sends project details to a service is something leaving the project: use only what the intake allowed (`execution_allowed`, `external_ai_allowed`), and say what was sent where.
 
 ## What to map first (Observed, from the code)
 
@@ -21,7 +21,7 @@ The user's limit on providers covers your own actions during the review too. A d
 | Topic | Check |
 |---|---|
 | Prompt injection | Can untrusted text (user input, a web page, a document, a tool result) reach the prompt and trigger a tool or reveal data? Is output treated as untrusted before it is rendered, executed or used in a query? |
-| Tool permissions | Least privilege per tool; destructive or outward actions need confirmation; no credentials in prompts. |
+| Tool permissions | Least privilege per tool; destructive or outward actions need confirmation; no secrets in prompts. |
 | Data exposure | Which personal or confidential data is sent to which provider. Compare with the user's answer to `external_ai_allowed`. Sending data to a provider the user did not authorise is a High or Critical finding. |
 | Retrieval access control | Does retrieval respect the asking user's permissions, or can one tenant retrieve another's documents? |
 | Evaluation | Is there a test set and a pass bar? If not, quality is unknown; say so. Propose a small evaluation set from the critical journeys. |

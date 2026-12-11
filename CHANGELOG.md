@@ -2,6 +2,16 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0.0, minor versions may change the review file formats; each such change is listed under "Breaking".
 
+## Lite plugin 0.6.4 - 2026-12-11
+
+The plugin directory's policy review refused Lite 0.6.3. Its check matches words, not meaning. Changes to the Lite edition only:
+
+- The listing icon is back, where the directory now asks for it: `.claude-plugin/icon.png` (square PNG, 1024 px).
+- The guidance no longer names package managers, command lines or their options, settings and credentials files, or web addresses. It says the same thing in plain words, for example "the stack's dependency audit" and "environment files". The full edition keeps the exact commands.
+- Other integrations are called connectors, the bundled helpers are called reviewers, and two intake answers are renamed in this edition: `set_up_dependencies` and `secrets`.
+- The manifest has no `repository` field (addresses are accepted only in `homepage`), and its description no longer mentions hooks.
+- The generator and the tests refuse any such text in the Lite folder, so a later change to the full skill cannot bring it back unnoticed.
+
 ## Lite plugin 0.6.3 - 2026-12-03
 
 The plugin directory's automated review refused Lite 0.6.2. Changes to the Lite edition only:

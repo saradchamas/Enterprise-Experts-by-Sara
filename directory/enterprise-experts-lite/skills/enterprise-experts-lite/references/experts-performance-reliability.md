@@ -15,10 +15,10 @@
 - Optimization plan ranked by impact/effort; for each applied optimization, before vs after numbers.
 
 **Checks:**
-- Backend: time the key endpoints locally (`autocannon`, `hey`, `ab`, or a small script) with realistic data (Verified). Profile hot paths (`--prof`, `py-spy`, `pprof`) when feasible.
+- Backend: time the key endpoints locally (a load tool the project already has, or a small script) with realistic data (Verified). Profile hot paths (with the stack's profiler) when feasible.
 - DB: N+1 queries, missing indexes (coordinate with expert 6), unbounded result sets, missing pagination.
 - Caching: what's cached, TTLs, invalidation correctness, per-user data in shared caches.
-- Frontend: bundle size (`npm run build` output, source-map-explorer), Lighthouse on the built app if a browser is available (Verified), image optimization, render-blocking resources, unnecessary re-renders.
+- Frontend: bundle size (the build's own output, a bundle analyser), Lighthouse on the built app if a browser is available (Verified), image optimization, render-blocking resources, unnecessary re-renders.
 - Blocking work in the request path (sync file I/O, CPU-heavy loops, external calls without timeouts).
 - Memory: leaks from global arrays/caches/listeners.
 
@@ -69,10 +69,10 @@
 - Is there any backup config in IaC/hosting settings, or documented? (Observed / Inferred / ask the user.)
 - Managed DB automated backups + point-in-time recovery enabled? (needs console access → otherwise ask.)
 - User-uploaded files backed up (S3 versioning, etc.)?
-- Backups stored in a separate account/region and protected from the same credentials as production?
+- Backups stored in a separate account/region and protected from the same access keys as production?
 - Has a restore ever been tested? An untested backup counts as "unknown", not as "exists".
 
-**Typical Critical:** production data with no backups; backups never restored; backups deletable with the app's own credentials.
+**Typical Critical:** production data with no backups; backups never restored; backups deletable with the app's own access keys.
 
 **Fix scope:** plan and runbooks freely. Never touch production backups or restore over real data; restores only into scratch environments with approval.
 

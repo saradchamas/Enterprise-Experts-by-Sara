@@ -35,11 +35,11 @@ The synthesis experts (17, 21, 22, 23) run last and **reuse** the other experts'
 **Mission:** Anyone joining can understand, run, change and operate the system.
 
 **Deliverable `17-documentation.md` — Complete Technical Documentation:**
-- Documentation audit: what exists (README, docs/, API docs, runbooks, ADRs, CLAUDE.md) vs what's needed; accuracy check of existing docs against code (e.g. does the README's setup actually work? → Verified by following it in Phase 1).
+- Documentation audit: what exists (README, docs/, API docs, runbooks, ADRs, instructions for AI assistants) vs what's needed; accuracy check of existing docs against code (e.g. does the README's setup actually work? → Verified by following it in Phase 1).
 - The documentation set, written or updated (as files in the project's `docs/` on the review branch, or in the review folder):
   - README: purpose, quick start, configuration/env vars (names only), scripts.
   - Architecture overview (link expert 1), API reference (link expert 15's OpenAPI), deployment guide (expert 10), operations runbooks (experts 7, 18), data dictionary (experts 6, 14), ADR index.
-  - `CLAUDE.md` for future AI-assisted development: commands, conventions, guardrails.
+  - An instructions file for future AI-assisted development: commands, conventions, guardrails.
 - Doc maintenance plan (where docs live, who updates, review in PRs).
 
 **Checks:** follow setup instructions from scratch; list every env var used in code vs documented; dead links; outdated commands.
@@ -78,7 +78,7 @@ The synthesis experts (17, 21, 22, 23) run last and **reuse** the other experts'
 
 **Checks:**
 - End-of-life or unsupported runtime/framework versions (compare versions in manifests with vendor support dates; search the web for current dates and cite them).
-- Dependency freshness: run the stack's outdated command where one exists (`npm outdated`, `pip list --outdated`, `go list -u -m all`) and record the command, its exit code and its output in the evidence log.
+- Dependency freshness: run the stack's outdated command where one exists, and record the command, its exit code and its output in the evidence log.
 - Vendor lock-in: which providers the code is tied to (from discovery's paid services, IaC and SDK imports) and what leaving would cost.
 - Licences of key dependencies that conflict with how the product is sold.
 - Every roadmap item traces to a finding ID or an intake answer; an item with neither is an opinion and is labelled as one.
@@ -91,8 +91,8 @@ The synthesis experts (17, 21, 22, 23) run last and **reuse** the other experts'
 **Mission:** Cross-cutting quality review — consistency, debt and decision quality across the whole codebase.
 
 **Deliverable `22-technical-leadership.md` — Architecture + Code Review Reports:**
-- Code review report: sampled review of the most critical and most changed modules (`git log --format= --name-only | sort | uniq -c | sort -rn | head` → churn hotspots, Verified), covering correctness, error handling, readability, duplication, typing, consistency.
-- Static quality metrics where tooling exists (lint errors, type-check errors via `tsc --noEmit`/`mypy`, complexity) (Verified).
+- Code review report: sampled review of the most critical and most changed modules (churn hotspots from the version-control history, Verified), covering correctness, error handling, readability, duplication, typing, consistency.
+- Static quality metrics where tooling exists (lint errors, type-check errors from the stack's type checker, complexity) (Verified).
 - Technical debt register: item, location, interest (what it costs now), principal (effort to fix), priority.
 - Cross-expert consistency check: conflicting recommendations between experts and how they were resolved (ADR references).
 - Engineering standards proposal (coding conventions, review checklist, definition of done).
@@ -123,7 +123,7 @@ The synthesis experts (17, 21, 22, 23) run last and **reuse** the other experts'
 **Checks:**
 - Every open finding in `findings.json` appears exactly once in the backlog, with an owner role and acceptance criteria.
 - No backlog item depends on an item scheduled after it.
-- Commit and release cadence from git history (`git log --date=short --format=%ad | sort | uniq -c`) as a baseline for delivery metrics.
+- Commit and release cadence from git history as a baseline for delivery metrics.
 - Whether work is reviewed before merge (branch protection or PR history, if the repository host is accessible).
 - The launch-blocker milestone contains every Critical and every High the scorecard lists as a blocker or condition.
 - The plan is achievable with the team and deadline from the intake; say so plainly if it is not.

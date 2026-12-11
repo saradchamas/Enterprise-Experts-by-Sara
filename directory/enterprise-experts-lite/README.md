@@ -2,14 +2,14 @@
 
 A Claude skill that turns Claude into an AI engineering team: 23 specialist experts and a Production Readiness Lead who review any software project, record evidence for every conclusion, and hand back a Final Project Health Report with a score per area, the critical issues, and a GO / CONDITIONAL GO / NO-GO.
 
-This is the **instructions-only edition**. It contains Markdown and JSON, nothing else: no scripts, no hooks, nothing that runs on your machine by itself.
+This is the **instructions-only edition**. It contains Markdown and JSON, nothing else: no scripts, nothing that runs on your machine by itself.
 
 ## What you get
 
 - **A review across 23 areas**: architecture, security, performance, scalability, reliability, database, disaster recovery, observability, QA, DevOps, infrastructure, cost, UI/UX, data governance, APIs, business logic, documentation, incidents, compliance, analytics, strategy, technical leadership, delivery.
 - **Questions first.** Before reviewing, the skill asks what the project is for, what data it holds, and what it may run and change.
 - **An evidence log.** Every command run and every file read is recorded; each finding and each "pass" points to a record.
-- **Research, if you want it**: newer technologies, AI models, tools and MCP servers that would help this project, each proposal tied to a problem and to pages that were read, with URL and date.
+- **Research, if you want it**: newer technologies, AI models, tools and connectors that would help this project, each proposal tied to a problem and to pages that were read, with URL and date.
 - **Changes only after your approval**, on a branch, re-checked afterwards.
 
 ## Use
@@ -29,12 +29,12 @@ Output is written to `enterprise-review/<date>/` inside the project.
 | The 23 experts, intake questions, report | Yes | Yes |
 | Evidence log | Kept by Claude, by hand | Written by a program that captures each command's output and hash |
 | Scores and decision | Applied by Claude from written rules | Computed by a program that refuses incomplete or unsupported reviews |
-| Unapproved edits | A rule Claude follows | Blocked by a hook |
+| Unapproved edits | A rule Claude follows | Blocked by a program |
 | Diagrams from code, image comparison, benchmarks, Excel and PDF export | Done by hand or not available | Built in |
 
 In short: this edition gives you the method and the report. It cannot give you an independent check that the method was followed. Read the scorecard with that in mind, and open the evidence files.
 
-The full edition is a separate project by the same author; this plugin does not include it, need it or fetch it.
+The full edition is a separate project by the same author; this plugin does not include it or need it.
 
 ## Data handling
 
@@ -48,8 +48,8 @@ This plugin has no service behind it and no connectors. Nothing is sent to the a
 
 | What | Goes to | When |
 |---|---|---|
-| Search terms and page requests | The web search and fetch tools of your Claude session, and the sites they open | Only if you ask for research. You choose whether terms stay generic or may include project details. Secrets and personal data are never put into a search. |
-| Names and versions of your dependencies | The package registry or advisory service of your stack (for example the npm registry for `npm audit`, PyPI's advisory service for `pip-audit`) | Only if you allow tools that contact the network |
+| Search terms and page requests | The web search and page-reading tools of your Claude session, and the sites they open | Only if you ask for research. You choose whether terms stay generic or may include project details. Secrets and personal data are never put into a search. |
+| Names and versions of your dependencies | The package registry or advisory service of your stack (the one your stack's own audit tool talks to) | Only if you allow tools that contact the network |
 
 The plugin itself runs no code. Any command is run by Claude in your session, under the permissions you have set there.
 

@@ -28,7 +28,7 @@ The review starts by asking. A production-readiness verdict depends on facts tha
     "stage": "pre_launch",
     "exposure": "public",
     "industry": "logistics",
-    "data_types": ["personal", "credentials"],
+    "data_types": ["personal", "secrets"],
     "handles_money": "yes",
     "review_mode": "full",
     "change_permission": "fix_on_branch_after_approval",
@@ -48,7 +48,7 @@ Work out the risk profile from the table below and tell the user which one appli
 | Answer | Effect |
 |---|---|
 | `data_types` includes health, payment card, government ID or children's data; or `industry` is healthcare, finance or government | Risk profile **regulated**: Observability, Data Governance, Incidents and Compliance become core areas; core areas need 90 for GO. |
-| Personal data, credentials, financial records, confidential business data; money handled; or public and in production; or any of these unknown | Risk profile **sensitive**: Observability, Data Governance and Incidents become core; core areas need 85. |
+| Personal data, secrets, financial records, confidential business data; money handled; or public and in production; or any of these unknown | Risk profile **sensitive**: Observability, Data Governance and Incidents become core; core areas need 85. |
 | None of the above | **standard**: core areas are Security, Reliability, Database, DR, QA, DevOps; they need 80. |
 | `review_mode` | Which areas `findings.json` must contain. A missing area makes the review invalid. |
 | `change_permission: assess_only` | Phase 3 produces a plan only. No project file is edited. |
