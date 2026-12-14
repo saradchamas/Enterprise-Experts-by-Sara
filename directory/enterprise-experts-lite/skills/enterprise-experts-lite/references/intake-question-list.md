@@ -59,7 +59,7 @@ Record each answer in `intake.json` under `answers`, with the key shown. "I don'
 | `external_ai_allowed` [has ai] | May project code or data be sent to third-party AI providers during this review or by the product itself? If yes, which providers and which data? | free text | Nothing is sent to an outside provider without your say; free or cheap models are not assumed safe for private data. |
 | `ai_quality_bar` [has ai] | How do you judge the AI feature today (test questions, an evaluation set, user feedback)? | free text | Model or prompt changes need something to be measured against. |
 | `deployment_goals` [deployable] | For hosting: what matters most (lowest cost, least maintenance, full control), what is the monthly budget, and who will operate it? | free text | The deployment recommendation is the simplest option that meets these, not the most powerful. |
-| `ui_run` [has ui] | How do I run the interface locally (command, URL, a test account without real data) so I can capture real screenshots? | free text | Screenshots are taken from the running app, never mocked. |
+| `ui_run` [has ui] | How do I run the interface locally (command, address, a test account without real data) so I can capture real screenshots? | free text | Screenshots are taken from the running app, never mocked. |
 | `ui_audience` [has ui] | Who uses the interface (devices, languages, RTL/Arabic, accessibility needs)? | free text |  |
 | `mobile_release` [has mobile] | Which app stores/platforms do you ship to, and how are builds signed and released? | free text |  |
 | `api_consumers` [has api] | Who consumes the API (your own apps, partners, public)? Any versioning promises? | free text |  |

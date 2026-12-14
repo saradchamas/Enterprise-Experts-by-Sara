@@ -47,7 +47,7 @@ Say plainly what exists and what does not. When the code does not contain what t
 
 When no existing command shows what you need (an injection attempt, a concurrency test, a measurement), write a small script, run it and record the command, its exit code and its output in the evidence log.
 
-- Keep probes in `<review>/probes/`. Never add them to the project, and make them work on copies or temporary folders so they cannot change the project.
+- Keep probes in `probes/` in the review folder. Never add them to the project, and make them work on copies or temporary folders so they cannot change the project.
 - A probe that exits 0 only when the behaviour is correct can back a pass; one that demonstrates a defect should exit non-zero and backs the finding.
 - For a finding discovered by reading, write the probe before the fix so the same probe can verify it afterwards.
 - A probe proves what it tests and nothing more. An area whose only runs are your own probes is "Verified" in the scorecard's narrow sense; say in the deliverable what was and was not exercised.

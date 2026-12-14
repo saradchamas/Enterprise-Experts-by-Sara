@@ -38,7 +38,7 @@ Durable workflow engines and job services (Temporal, Inngest and similar) are ap
 
 ## 3. Look up current facts
 
-Plans, prices, limits and features change often. For each candidate, check the provider's own documentation and pricing page, record it as evidence (write the URL, the date you read it and what the page said into the evidence log), and confirm compatibility with the project's actual stack and versions. Do not quote prices or limits from memory. For usage-priced platforms, show how you converted rates into a monthly figure. If a page is blocked or only partly readable, mark the affected cells "not confirmed"; if you cannot browse at all, say so and give the comparison without numbers.
+Plans, prices, limits and features change often. For each candidate, check the provider's own documentation and pricing page, record it as evidence (write the address, the date you read it and what the page said into the evidence log), and confirm compatibility with the project's actual stack and versions. Do not quote prices or limits from memory. For usage-priced platforms, show how you converted rates into a monthly figure. If a page is blocked or only partly readable, mark the affected cells "not confirmed"; if you cannot browse at all, say so and give the comparison without numbers.
 
 ## 4. Compare
 

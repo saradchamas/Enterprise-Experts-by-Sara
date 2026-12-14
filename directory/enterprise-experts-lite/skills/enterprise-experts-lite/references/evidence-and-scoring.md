@@ -10,16 +10,16 @@ Keep `evidence-log.md` in the review folder. Add a record **at the moment** you 
 
 | Kind | What you record | Level it earns |
 |---|---|---|
-| command | The exact command, the folder it ran in, the time, the exit code, the commit, the areas it serves, and the path of the saved output: write the full output to `evidence/E-0xx-<short-name>.txt`. Mask anything that looks like a secret before saving. | **Verified**, if the output file exists and the command exercised something |
+| command | The exact command, the folder it ran in, the time, the exit code, the commit, the areas it serves, and the path of the saved output: write the full output to `evidence/E-0xx-SHORT-NAME.txt`. Mask anything that looks like a secret before saving. | **Verified**, if the output file exists and the command exercised something |
 | command that only reads files | The same, for a search or listing (text search, file listing, line counts, the list of tracked files, the commit history and similar) | **Observed**: it shows what the files contain, not that anything works |
-| observation | What you read and where: `path:line`, or a URL with the date you read it | **Observed** |
+| observation | What you read and where: the file and line, or the page's address with the date you read it | **Observed** |
 | inference | What you concluded and from what | **Inferred** |
 
 One line per record is enough:
 
 ```
 E-014 | command | area 9 (also 2, 5) | 2026-11-20 10:42 | commit 77e550a | cwd backend | exit 0 | the project's test command | evidence/E-014-backend-tests.txt | 142 passed
-E-015 | observation | area 2 | backend/routes/login:23 | no attempt limit on the login route
+E-015 | observation | area 2 | backend/routes/login, line 23 | no attempt limit on the login route
 E-016 | inference | area 4 | from E-014 and the single-process start command: one worker handles all requests
 ```
 
@@ -28,7 +28,7 @@ What each level can show:
 - **Verified** shows that this command ran and produced this output. It is the only level that can show something *works*: tests pass, a backup restores, a build succeeds, p95 is 840 ms.
 - **Observed** shows what the code or configuration *says*. Reading a backup job shows a backup is configured, not that it restores.
 - **Inferred** is reasoning from indirect signals. It can support a finding (a risk), never a pass.
-- A web page is an observation with its URL and the date. It shows what the page said that day.
+- A web page is an observation with its address and the date. It shows what the page said that day.
 - Looking properly and finding nothing is evidence: record the search and its result. A search that found nothing (exit code 1 from `grep` and its relatives) can back a pass; one that failed for another reason cannot.
 - A command that failed, timed out or could not start shows a failure. It can back a `fail` or a finding, never a `pass`.
 - A script you wrote yourself proves what it tests and nothing more. Say in the deliverable what was and was not exercised.
@@ -66,13 +66,13 @@ Calibrate to the intake answers: the same missing control can be medium for an i
       "checks": [
         {"id": "SEC-C1", "title": "Dependency vulnerabilities", "result": "pass", "evidence": ["E-007"]},
         {"id": "SEC-C2", "title": "Committed secrets", "result": "fail", "evidence": ["E-011"]},
-        {"id": "SEC-C3", "title": "Penetration test of staging", "result": "not_assessed", "reason": "no staging URL"}
+        {"id": "SEC-C3", "title": "Penetration test of staging", "result": "not_assessed", "reason": "no staging address"}
       ],
       "findings": [
         {
           "id": "SEC-001", "severity": "critical", "status": "open",
           "title": "Payment provider secret key committed in the production settings file",
-          "location": "config/production:3", "evidence": ["E-011"],
+          "location": "config/production, line 3", "evidence": ["E-011"],
           "recommendation": "Rotate the key, remove the file from git history, load it from a secret manager."
         }
       ]

@@ -112,7 +112,7 @@ Each section lists: the mission, what the deliverable must contain, the checks w
 
 **Deliverable `16-business-logic.md` — Business Rules + Workflow Validation:**
 - Domain model: core entities, their relationships and invariants (in plain language + Mermaid class diagram).
-- Business rules catalogue: each rule, where it's implemented (file:line), whether it's tested.
+- Business rules catalogue: each rule, where it's implemented (file and line), whether it's tested.
 - State machines for key entities (order, shipment, subscription, invoice…) as Mermaid `stateDiagram`, including illegal transitions the code currently allows.
 - Workflow validation: walk the main flows end to end, list edge cases (cancellation after payment, partial refunds, timezones, rounding, retries) and the result of testing each.
 - Open questions for the business owner (the things only a human can decide).

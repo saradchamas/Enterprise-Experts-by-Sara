@@ -29,14 +29,14 @@ Write the list in `21-technology-strategy.md` before searching. Six to twelve qu
 
 ## Step 2 — Search, within the privacy answer
 
-- `yes_generic_searches_only`: search for technologies and versions only. Do not put the project's name, client names, code, internal URLs or error text with identifiers into a search or a page request.
+- `yes_generic_searches_only`: search for technologies and versions only. Do not put the project's name, client names, code, internal addresses or error text with identifiers into a search or a page request.
 - `yes_project_details_allowed`: you may also search for specific error messages and describe the use case. Secrets and personal data never go into a search.
 
 Go to the primary source first: the vendor's or maintainer's own documentation, release notes, pricing page, registry entry or repository. Blogs and comparison sites are leads to follow, not sources to cite alone. Read the page itself; a search snippet is not a read page. If a page was blocked or reached only through a summarising tool, say so.
 
 Record each page in `research-log.md` as a source, and in the evidence log as an observation:
 
-| ID | Category | Subject | Official? | Read on | URL | What the page said |
+| ID | Category | Subject | Official? | Read on | Page | What the page said |
 |---|---|---|---|---|---|---|
 
 Categories: technology, model, connector, tool, dataset, practice. "Official" means the vendor's or maintainer's own page.

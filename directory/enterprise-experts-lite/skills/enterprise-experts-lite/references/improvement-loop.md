@@ -12,7 +12,7 @@ Every High or Critical finding, and every change you propose to make, is written
 |---|---|
 | Problem | What is wrong and what it costs, with the evidence ID. |
 | Affected files | Paths and lines. |
-| Source | An authoritative reference for the fix: the framework's or vendor's own documentation, or a recognised standard (OWASP ASVS, NIST SSDF, WCAG, the language's style guide). Give the URL and, where available, the version or publication date it applies to. Look it up; do not cite from memory, and never invent a URL. If you could not find a source, say "no authoritative source found" and mark the recommendation as your own judgment. |
+| Source | An authoritative reference for the fix: the framework's or vendor's own documentation, or a recognised standard (OWASP ASVS, NIST SSDF, WCAG, the language's style guide). Give the address and, where available, the version or publication date it applies to. Look it up; do not cite from memory, and never invent an address. If you could not find a source, say "no authoritative source found" and mark the recommendation as your own judgment. |
 | Applicability | Why it fits this project: the versions actually in use (from the manifest or lockfile), the stack, the scale and risk profile from the intake. |
 | Options | The recommended change and at least one alternative, including "do nothing" when that is defensible. |
 | Trade-offs | Effect on security, performance, maintainability and cost. |
@@ -25,7 +25,7 @@ Check compatibility before recommending: a fix written for a newer major version
 
 ## The loop
 
-1. **Baseline.** Establish a reproducible measurement before touching anything: the failing test, the vulnerable request, the benchmark. For a problem found by reading, write a probe that demonstrates it (see `references/project-types.md`, "Reviewer-written checks") and keep it in `<review>/probes/`, outside the project, so the identical script runs before and after. Agree the acceptance criterion now and write it into the evidence log with the baseline, before anything is changed: the metric, the smallest change that counts, and the largest regression allowed elsewhere. Do not change these thresholds once the candidate has been measured.
+1. **Baseline.** Establish a reproducible measurement before touching anything: the failing test, the vulnerable request, the benchmark. For a problem found by reading, write a probe that demonstrates it (see `references/project-types.md`, "Reviewer-written checks") and keep it in `probes/` in the review folder, outside the project, so the identical script runs before and after. Agree the acceptance criterion now and write it into the evidence log with the baseline, before anything is changed: the metric, the smallest change that counts, and the largest regression allowed elsewhere. Do not change these thresholds once the candidate has been measured.
 2. **Identify** the cause and record the evidence.
 3. **Research** compatible solutions (see Source above).
 4. **Propose** the smallest change that solves it. Small changes can be reviewed, measured and reverted.

@@ -70,13 +70,15 @@ class LiteEdition(unittest.TestCase):
         hits = build_lite.policy_hits(LITE)
         self.assertEqual(hits, [], "\n".join(f"{rel}:{n} {rule}: {word!r}" for rel, n, rule, word in hits))
         planted = LITE / "skills" / "enterprise-experts-lite" / "references" / "zz-planted.md"
-        planted.write_text("Run `npm audit`, read the .env file and notes.yaml, and see https://example.com\n", encoding="utf-8")
+        planted.write_text("Run `npm audit`, read the .env file and notes.yaml, and see https://example.com\n"
+                           "Cite `src/orders:42` (file:line) in `<review>/notes` and give the URL.\n", encoding="utf-8")
         try:
             rules = {rule for rel, _, rule, _ in build_lite.policy_hits(LITE) if rel.endswith("zz-planted.md")}
         finally:
             planted.unlink()
         self.assertEqual(rules, {"package manager or tool command", "settings or credentials file", "web address",
-                                 "file name or bare domain"})
+                                 "file name or bare domain", "host and port", "link scheme",
+                                 "link word or placeholder"})
 
     def test_no_other_images_or_fonts_and_no_download_or_install_text(self):
         # The only image is the listing icon the directory asks for.
