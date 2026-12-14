@@ -195,6 +195,12 @@ WORD_SWAPS = [
     (r"`install_dependencies`", "`set_up_dependencies`"), (r"\binstall its dependencies\b", "set up its dependencies"),
     (r"\bcredentials\b", "secrets"), (r"\bCredentials\b", "Secrets"),
     (r"\bsubagents\b", "reviewers"), (r"\bsubagent\b", "reviewer"),
+    # "file:line" reads as a link scheme, "<name>" as an autolink and "URL" as a link: say them in words.
+    (r"\((?:file|path):line\)", "(file and line)"), (r"`(?:file|path):line`", "file and line"),
+    (r"`<review>/([^`]+)`", r"`\1` in the review folder"),
+    (r"<([A-Za-z][\w-]*)>", lambda m: m.group(1).upper()),
+    (r"\ba URL\b", "an address"), (r"\bthe staging URL\b", "the staging address"),
+    (r"\bURLs\b", "addresses"), (r"\bURL\b", "address"),
 ]
 
 # What the Lite plugin's text may not contain (every file except its top-level README and LICENSE).
@@ -218,6 +224,10 @@ POLICY = {
     # text file names are let through; the review accepted those.
     "file name or bare domain": r"(?<![\w./-])\.?(?:[\w*<>-]+[./])*[\w*<>-]+\.(?!(?:md|json|txt)\b)[A-Za-z]{2,}\b(?<!e\.g)(?<!i\.e)",
     "network address": r"\b\d{1,3}(?:\.\d{1,3}){3}\b",
+    # A name, a colon and digits reads as a host and port; "file:" and the like as a link scheme.
+    "host and port": r"[\w./-]*[A-Za-z_][\w./-]*:\d+\b",
+    "link scheme": r"(?i)\b(?:file|path|data|mailto|ftp|ssh|git|javascript|vbscript):(?=[\w/])",
+    "link word or placeholder": r"\bURLs?\b|<[A-Za-z][^<>\s]*>",
     "character code": r"&#?\w+;",
     "link that is not plain": r"\]\([^)]*\s[^)]*\)|\]\[|<https?:|<a\s",
 }

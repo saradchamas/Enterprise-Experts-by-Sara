@@ -9,7 +9,7 @@ This is the **instructions-only edition**. It contains Markdown and JSON, nothin
 - **A review across 23 areas**: architecture, security, performance, scalability, reliability, database, disaster recovery, observability, QA, DevOps, infrastructure, cost, UI/UX, data governance, APIs, business logic, documentation, incidents, compliance, analytics, strategy, technical leadership, delivery.
 - **Questions first.** Before reviewing, the skill asks what the project is for, what data it holds, and what it may run and change.
 - **An evidence log.** Every command run and every file read is recorded; each finding and each "pass" points to a record.
-- **Research, if you want it**: newer technologies, AI models, tools and connectors that would help this project, each proposal tied to a problem and to pages that were read, with URL and date.
+- **Research, if you want it**: newer technologies, AI models, tools and connectors that would help this project, each proposal tied to a problem and to pages that were read, with the page and the date.
 - **Changes only after your approval**, on a branch, re-checked afterwards.
 
 ## Use
@@ -20,7 +20,7 @@ Open your project and say, for example:
 - "Is this project production-ready? Quick health check."
 - "Enterprise Experts: only Security, Database and DevOps."
 
-Output is written to `enterprise-review/<date>/` inside the project.
+Output is written to `enterprise-review/YYYY-MM-DD/` inside the project.
 
 ## How this edition differs from the full one
 
@@ -42,7 +42,7 @@ This plugin has no service behind it and no connectors. Nothing is sent to the a
 
 **What it reads.** The files of the project you ask it to review. If those files contain personal data (seed data, fixtures, configuration), Claude reads it as part of the review.
 
-**What it stores, and where.** Only files in `enterprise-review/<date>/` inside your project: the intake answers (including the name of whoever answered and approved), the evidence log, saved command output, the findings and the reports. Values that look like secrets are masked before output is saved. Delete the folder to remove everything.
+**What it stores, and where.** Only files in `enterprise-review/YYYY-MM-DD/` inside your project: the intake answers (including the name of whoever answered and approved), the evidence log, saved command output, the findings and the reports. Values that look like secrets are masked before output is saved. Delete the folder to remove everything.
 
 **What can leave your machine, and only when you say yes at the start:**
 

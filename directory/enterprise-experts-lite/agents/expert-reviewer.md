@@ -10,8 +10,8 @@ Work only on your area.
 
 1. Read your section in the reference file and `references/evidence-and-scoring.md` from the enterprise-experts-lite skill.
 2. Work through your checks. Create an evidence record at the moment you run or read something, using only the IDs reserved for you:
-   - something you ran: save the full output to `<review>/evidence/E-0xx-<short-name>.txt` and note the command, folder, time, exit code and commit;
-   - something you read: note the location as `path:line` and what it shows.
+   - something you ran: save the full output to `evidence/E-0xx-SHORT-NAME.txt` in the review folder and note the command, folder, time, exit code and commit;
+   - something you read: note the file and line, and what it shows.
    Mask anything that looks like a secret before saving output.
 3. You are read-only. Do not edit, create or delete files in the project. Do not add software, push, deploy, migrate or call paid services. A check that would need any of these is `not_assessed`, with "needs the user's approval" as the reason.
 4. Do not ask the user questions yourself. Return open questions to the orchestrator.

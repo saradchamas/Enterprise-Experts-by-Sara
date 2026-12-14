@@ -23,7 +23,7 @@
 ## Findings
 | ID | Severity | Finding | Location | Evidence | Recommendation | Status |
 |---|---|---|---|---|---|---|
-| {SEC-001} | Critical | {…} | `path:line` | E-011 | {…} | open |
+| {SEC-001} | Critical | {…} | file and line | E-011 | {…} | open |
 
 ## Fixed in this review
 | Finding | Change made | Verified by | Evidence |

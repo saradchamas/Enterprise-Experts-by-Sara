@@ -2,6 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Until 1.0.0, minor versions may change the review file formats; each such change is listed under "Breaking".
 
+## Lite plugin 0.6.6 - 2026-12-14
+
+The policy review still flagged three files for a download, web address or link: `SKILL.md`, `references/evidence-and-scoring.md` and `references/experts-architecture-design.md`. Each held a location written as a name, a colon and a number (`src/orders:42`, `config/production:3`, `backend/routes/login:23`), which reads as a host and port, or `file:line`, which reads as a link scheme. Changes to the Lite edition only:
+
+- Locations are written in words: "line 42 of `src/orders`", "the file and line".
+- Placeholders in angle brackets, which read as links (`<date>`, `<review>`, `<short-name>`), are now `YYYY-MM-DD`, `SHORT-NAME`, or "in the review folder".
+- The word "URL" is now "address" or "page".
+- The generator and the tests refuse host-and-port shapes, link schemes, angle-bracket placeholders and the word "URL".
+
 ## Lite plugin 0.6.5 - 2026-12-11
 
 The policy review accepted 0.6.4's wording but still read five files as holding web addresses. Changes to the Lite edition only:
